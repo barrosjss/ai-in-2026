@@ -1,0 +1,13 @@
+{
+  "name": "react-web",
+  "description": "Aplicaciones web React con selección progresiva de UI.",
+  "catalog": "https://github.com/barrosjss/developer-ai",
+  "skills": [
+    "meta/apply-standards",
+    "library/react-ui"
+  ],
+  "standards": [
+    "standards/ui-react/INDEX.md",
+    "standards/ui-react/LIBRARIES.md"
+  ]
+}
