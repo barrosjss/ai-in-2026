@@ -18,6 +18,8 @@ versiones publicadas siguen [Semantic Versioning](https://semver.org/).
 - [Headroom](https://github.com/headroomlabs-ai/headroom) como skill/tooling requerido en todos los proyectos (`bootstrap/required.json`).
 - [pnpm](https://pnpm.io/) como gestor de paquetes adoptado y requerido en todo proyecto con `package.json`, por seguridad de la cadena de suministro y sostenibilidad de versiones ([decisión 0002](docs/decisions/0002-pnpm-como-gestor-de-paquetes.md)).
 - Configuración de skills de ingeniería en `docs/agents/` (issue tracker, etiquetas de triage y documentos de dominio).
+- Dominio `web-performance` para APIs de plataforma y técnicas de velocidad percibida.
+- Candidato [Speculation Rules API](standards/web-performance/speculation-rules.md) para navegación instantánea sin librerías, con el diferido de analítica como requisito.
 - Skill orquestadora `apply-standards`.
 - Bootstrap selectivo para Cursor y Claude.
 - Política de decisiones y tamaño de cambios.

@@ -17,6 +17,7 @@ proyecto.
 ## Dominios
 
 - [UI React](ui-react/INDEX.md) — librerías de interfaz
+- [Web Performance](web-performance/INDEX.md) — APIs de plataforma y técnicas de velocidad
 - [Backend](backend/)
 - [Testing](testing/)
 - [Tooling](tooling/INDEX.md) — CLI, IDE y herramientas web de recursos
