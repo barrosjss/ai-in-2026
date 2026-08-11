@@ -26,6 +26,12 @@ Es idempotente: un segundo uso no modifica archivos idénticos. Si encuentra un
 archivo diferente, aborta antes de escribir. `--force` permite reemplazarlo
 intencionalmente.
 
+## Skills y estándares requeridos
+
+`bootstrap/required.json` se fusiona en **todos** los perfiles. Hoy incluye la
+skill `headroom` y el índice de tooling. No hace falta repetirlos en cada
+perfil.
+
 ## Crear un perfil
 
 Añade `profiles/<nombre>.json`:

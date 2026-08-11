@@ -14,6 +14,7 @@ from typing import Iterable
 
 ROOT = Path(__file__).resolve().parents[1]
 PROFILES_DIR = ROOT / "bootstrap" / "profiles"
+REQUIRED_PATH = ROOT / "bootstrap" / "required.json"
 
 
 @dataclass(frozen=True)
@@ -27,6 +28,20 @@ def available_profiles() -> list[Path]:
     return sorted(PROFILES_DIR.glob("*.json"))
 
 
+def load_required() -> dict:
+    if not REQUIRED_PATH.is_file():
+        return {"skills": [], "standards": []}
+    required = json.loads(REQUIRED_PATH.read_text(encoding="utf-8"))
+    return {
+        "skills": list(required.get("skills", [])),
+        "standards": list(required.get("standards", [])),
+    }
+
+
+def merge_unique(first: list[str], second: list[str]) -> list[str]:
+    return list(dict.fromkeys([*first, *second]))
+
+
 def load_profile(name: str) -> dict:
     path = PROFILES_DIR / f"{name}.json"
     if not path.is_file():
@@ -34,10 +49,17 @@ def load_profile(name: str) -> dict:
         raise ValueError(f"Perfil desconocido: {name}. Disponibles: {choices}")
 
     profile = json.loads(path.read_text(encoding="utf-8"))
-    required = {"name", "description", "skills", "standards"}
-    missing = required.difference(profile)
+    required_keys = {"name", "description", "skills", "standards"}
+    missing = required_keys.difference(profile)
     if missing:
         raise ValueError(f"{path} no contiene: {', '.join(sorted(missing))}")
+
+    required = load_required()
+    profile["skills"] = merge_unique(required["skills"], profile["skills"])
+    profile["standards"] = merge_unique(
+        required["standards"], profile["standards"]
+    )
+    profile["required_skills"] = required["skills"]
     return profile
 
 
@@ -108,6 +130,9 @@ def build_operations(
         "profile": profile["name"],
         "agents": agents,
         "skills": [Path(skill).name for skill in profile["skills"]],
+        "required_skills": [
+            Path(skill).name for skill in profile.get("required_skills", [])
+        ],
         "standards": profile["standards"],
     }
     manifest_content = (

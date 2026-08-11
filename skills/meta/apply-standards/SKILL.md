@@ -10,14 +10,15 @@ disable-model-invocation: true
 
 1. Look for `.developer-ai/manifest.json` in the project root.
 2. If it exists, use its profile, standards and skills as the allowed context.
-3. If it does not exist, inspect the project without modifying it and propose
+3. Treat `required_skills` from the manifest as always in scope.
+4. If it does not exist, inspect the project without modifying it and propose
    the closest available profile. Ask before running bootstrap.
-4. Read only the copied documents under `.developer-ai/standards/` that apply to
+5. Read only the copied documents under `.developer-ai/standards/` that apply to
    the current task.
-5. Distinguish `proposed` tools from `adopted` standards.
-6. Do not install every catalog entry. Add a dependency only when the requested
+6. Distinguish `proposed` tools from `adopted` standards.
+7. Do not install every catalog entry. Add a dependency only when the requested
    feature needs it and the project does not already provide an equivalent.
-7. When changing the selected profile, run the source repository bootstrap
+8. When changing the selected profile, run the source repository bootstrap
    rather than manually copying skills.
 
 ## Report
@@ -25,6 +26,7 @@ disable-model-invocation: true
 State briefly:
 
 - detected profile;
+- required skills present;
 - standards consulted;
 - skills relevant to the task;
 - dependency changes proposed or performed;

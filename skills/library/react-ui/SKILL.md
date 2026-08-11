@@ -1,6 +1,6 @@
 ---
 name: react-ui
-description: Selects React UI libraries from the project's curated catalog and applies them without unnecessary dependencies. Use when building React components, forms, styling, icons, accessibility, or animations.
+description: Selects React UI libraries from the project's curated catalog and applies them without unnecessary dependencies. Use when building React components, forms, styling, icons, accessibility, animations, highlights, or AI-agent UI affordances.
 disable-model-invocation: true
 ---
 
@@ -17,9 +17,13 @@ disable-model-invocation: true
    - utility styling: Tailwind CSS, only if already configured or approved;
    - icons: Lucide;
    - complex animation: Motion; use CSS for simple transitions;
+   - highlight active component or AI-agent affordance: Border Beam Pulse;
+   - occasional premium micro-interaction accent: Amicro (never as base UI);
    - non-trivial forms: React Hook Form;
    - runtime schemas: Zod.
 5. Do not install the whole proposed stack.
-6. Preserve accessibility, keyboard behavior and reduced-motion preferences.
-7. Mention when a selected tool is still `proposed`; project usage is evidence
+6. Do not use Amicro as the platform component system; add only specific
+   components when a deliberate visual accent is requested.
+7. Preserve accessibility, keyboard behavior and reduced-motion preferences.
+8. Mention when a selected tool is still `proposed`; project usage is evidence
    for later adoption, not automatic adoption.

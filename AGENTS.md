@@ -12,10 +12,12 @@ context required by each target project.
 3. Do not describe a `proposed` tool as an adopted standard.
 4. Keep source skills under `skills/`; target projects receive selected copies
    through `bootstrap/bootstrap.py`.
-5. Update `CHANGELOG.md` for every relevant change.
-6. Classify scope as S, M or L using
+5. Keep always-on skills in `skills/required/` and declare them in
+   `bootstrap/required.json`.
+6. Update `CHANGELOG.md` for every relevant change.
+7. Classify scope as S, M or L using
    `docs/decisions/0001-change-governance.md`; split L changes when possible.
-7. Add a decision only when it is difficult to reverse, surprising without
+8. Add a decision only when it is difficult to reverse, surprising without
    context and based on a real trade-off.
 
 ## Safety

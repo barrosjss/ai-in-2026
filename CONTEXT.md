@@ -16,9 +16,19 @@ estándar.
 _Evitar_: estándar provisional
 
 **Ficha**:
-Documento que registra propósito, repositorio, razones, límites y estado de una
-herramienta.
+Documento que registra propósito, URL o repositorio, razones, límites y estado
+de una entrada del catálogo.
 _Evitar_: nota, reseña
+
+**Librería**:
+Código reutilizable que un proyecto puede declarar como dependencia o copiar
+como componente.
+_Evitar_: herramienta web
+
+**Herramienta web de recursos**:
+Servicio o sitio usado para obtener assets o datos de apoyo sin instalarse en
+el proyecto destino.
+_Evitar_: librería, dependencia
 
 **Perfil**:
 Declaración versionada de las capacidades y skills que necesita una clase de
@@ -28,6 +38,10 @@ _Evitar_: plantilla, stack
 **Skill fuente**:
 Skill mantenida en este repositorio y disponible para instalación selectiva.
 _Evitar_: skill global
+
+**Skill requerida**:
+Skill que bootstrap instala en todos los perfiles y proyectos destino.
+_Evitar_: skill opcional, skill de dominio
 
 **Bootstrap**:
 Proceso idempotente que materializa un perfil dentro de un proyecto destino.

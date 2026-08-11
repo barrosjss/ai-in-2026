@@ -16,8 +16,9 @@ instalaciones.
 ### Skills fuente (`skills/`)
 
 Instrucciones operativas para agentes. `library/` contiene capacidades de
-dominio y `meta/` contiene coordinación. Un perfil referencia skills concretas,
-no el directorio completo.
+dominio, `meta/` contiene coordinación y `required/` contiene skills que
+bootstrap instala siempre. Un perfil referencia skills concretas adicionales;
+`bootstrap/required.json` se fusiona en todos los perfiles.
 
 ### Perfiles (`bootstrap/profiles/`)
 
@@ -42,13 +43,14 @@ canónicas y `CLAUDE.md` añade únicamente adaptación específica.
 2. La experiencia de proyectos reales aporta evidencia.
 3. Si se adopta, se actualizan ficha y changelog.
 4. Una skill encapsula el uso repetible cuando aporta valor.
-5. Un perfil referencia esa skill solo si su clase de proyecto la necesita.
-6. Bootstrap materializa el perfil y el agente consulta el manifiesto local.
+5. Si la skill es transversal, se declara en `bootstrap/required.json`.
+6. Si es de dominio, un perfil la referencia solo cuando aplica.
+7. Bootstrap materializa el perfil y el agente consulta el manifiesto local.
 
 ## Invariantes
 
 - Catálogo no equivale a instalación.
-- Un perfil instala una selección cerrada.
+- Un perfil instala una selección cerrada más las skills requeridas.
 - Los proyectos pueden conservar reglas propias.
 - La automatización es idempotente y no destructiva por defecto.
 - El changelog registra cambios relevantes del estándar.

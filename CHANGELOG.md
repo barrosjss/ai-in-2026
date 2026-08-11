@@ -11,6 +11,11 @@ versiones publicadas siguen [Semantic Versioning](https://semver.org/).
 
 - Arquitectura inicial del hub de estándares.
 - Catálogo de librerías candidatas para UI React.
+- Dominio `tooling` y distinción entre librerías y herramientas web de recursos.
+- Candidato [AppIcons.co](https://appicons.co/) para descargar iconos de apps de terceros.
+- Candidato [Border Beam](https://beam.jakubantalik.com/pulse) (`border-beam`) para resaltar componentes y señales de agentes en UI React.
+- Candidato [Amicro](https://amicro.vercel.app/) para microinteracciones premium de uso selectivo (no sistema base de UI).
+- [Headroom](https://github.com/headroomlabs-ai/headroom) como skill/tooling requerido en todos los proyectos (`bootstrap/required.json`).
 - Skill orquestadora `apply-standards`.
 - Bootstrap selectivo para Cursor y Claude.
 - Política de decisiones y tamaño de cambios.

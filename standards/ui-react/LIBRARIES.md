@@ -30,14 +30,6 @@ Revisión inicial: 2026-08-05. Estado común: `proposed`.
 - **No usar cuando:** el equipo o producto ya tiene otro sistema de estilos
   consolidado; no mezclar paradigmas sin una migración explícita.
 
-## Lucide
-
-- **Repositorio:** https://github.com/lucide-icons/lucide
-- **Sirve para:** ofrecer iconos SVG consistentes mediante componentes React.
-- **Razón propuesta:** API simple, estilo visual coherente y carga por icono.
-- **No usar cuando:** la marca exige un set propio o el icono comunica mejor con
-  texto visible.
-
 ## Motion
 
 - **Repositorio:** https://github.com/motiondivision/motion
@@ -46,6 +38,40 @@ Revisión inicial: 2026-08-05. Estado común: `proposed`.
   animación propio.
 - **No usar cuando:** una transición CSS es suficiente; respetar siempre
   `prefers-reduced-motion`.
+
+## Border Beam
+
+- **Paquete:** `border-beam`
+- **Documentación:** https://beam.jakubantalik.com/ (demo Pulse:
+  https://beam.jakubantalik.com/pulse)
+- **Repositorio:** https://github.com/Jakubantalik/border-beam
+- **Sirve para:** envolver un componente con un borde o halo animado que lo
+  resalte; el preset Pulse (`pulse-inner` / `pulse-outside`) da un resplandor
+  respiratorio útil para indicar foco, actividad de un agente de IA o una UI
+  más “viva”.
+- **Razón propuesta:** comunica usabilidad de agentes y estados destacados sin
+  reinventar el efecto; es ligero, no interfiere con pointer events y respeta
+  `prefers-reduced-motion` en los modos Pulse.
+- **No usar cuando:** el resalte se resuelve con un borde/anillo estático o CSS
+  simple; cuando se aplica a demasiados elementos a la vez (pierde significado);
+  o cuando Motion ya cubre una transición de entrada/salida más adecuada.
+
+## Amicro
+
+- **Paquete / CLI:** `@subhanhq/amicro`
+- **Documentación:** https://amicro.vercel.app/
+- **Repositorio:** https://github.com/Subhan-code/Amicro--Micro-transitions-
+- **Alcance:** uso selectivo, no estándar de plataforma.
+- **Sirve para:** incorporar de forma puntual componentes con microtransiciones
+  e interacciones premium (botones, cards, loaders, etc.) cuando se quiere que
+  algunos puntos de la UI se sientan más dinámicos o distintos del resto.
+- **Razón propuesta:** aporta un catálogo listo de microinteracciones basadas en
+  Motion/Tailwind sin obligar a rediseñar todo el sistema de componentes; el CLI
+  permite copiar solo el componente necesario.
+- **No usar cuando:** el componente base (shadcn/ui u otro estándar del proyecto)
+  ya cubre el caso; cuando se necesite un look uniforme en toda la plataforma;
+  o cuando se pretenda usarlo como librería general de UI. No instalar ni
+  esparcir Amicro por defecto.
 
 ## React Hook Form
 

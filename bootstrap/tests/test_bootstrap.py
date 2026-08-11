@@ -45,11 +45,21 @@ class BootstrapTest(unittest.TestCase):
             self.assertTrue(
                 (target / ".cursor/skills/react-ui/SKILL.md").is_file()
             )
+            self.assertTrue(
+                (target / ".cursor/skills/headroom/SKILL.md").is_file()
+            )
             self.assertFalse((target / ".claude").exists())
             manifest = json.loads(
                 (target / ".developer-ai/manifest.json").read_text()
             )
             self.assertEqual(manifest["agents"], ["cursor"])
+            self.assertIn("headroom", manifest["required_skills"])
+            self.assertIn("headroom", manifest["skills"])
+            self.assertTrue(
+                (
+                    target / ".developer-ai/standards/tooling/INDEX.md"
+                ).is_file()
+            )
             self.assertIn("0 cambios aplicados", second.stdout)
 
     def test_dry_run_does_not_create_target(self) -> None:
