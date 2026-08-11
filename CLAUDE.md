@@ -17,3 +17,20 @@ When working in this repository:
 
 Claude-specific files generated in target projects are adapters. Shared policy
 must remain in this repository rather than diverging between Claude and Cursor.
+
+## Agent skills
+
+### Issue tracker
+
+Issues live as GitHub issues in `barrosjss/developer-ai`, managed with the `gh`
+CLI. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five canonical triage roles, used verbatim as label strings. See
+`docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: `CONTEXT.md` at the root and ADRs in `docs/decisions/`. See
+`docs/agents/domain.md`.

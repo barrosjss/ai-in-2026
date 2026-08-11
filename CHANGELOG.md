@@ -16,6 +16,7 @@ versiones publicadas siguen [Semantic Versioning](https://semver.org/).
 - Candidato [Border Beam](https://beam.jakubantalik.com/pulse) (`border-beam`) para resaltar componentes y señales de agentes en UI React.
 - Candidato [Amicro](https://amicro.vercel.app/) para microinteracciones premium de uso selectivo (no sistema base de UI).
 - [Headroom](https://github.com/headroomlabs-ai/headroom) como skill/tooling requerido en todos los proyectos (`bootstrap/required.json`).
+- Configuración de skills de ingeniería en `docs/agents/` (issue tracker, etiquetas de triage y documentos de dominio).
 - Skill orquestadora `apply-standards`.
 - Bootstrap selectivo para Cursor y Claude.
 - Política de decisiones y tamaño de cambios.
