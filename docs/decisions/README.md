@@ -26,3 +26,4 @@ la historia; se crea otra que la reemplaza.
 ## Índice
 
 - [0001 — Gobierno de cambios y changelog](0001-change-governance.md) — accepted
+- [0002 — pnpm como gestor de paquetes](0002-pnpm-como-gestor-de-paquetes.md) — accepted

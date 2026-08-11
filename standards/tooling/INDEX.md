@@ -17,6 +17,7 @@ herramientas web de recursos. No son dependencias de runtime.
 | --- | --- | --- | --- | --- |
 | Iconos de apps | AppIcons.co | https://appicons.co/ | web-resource | proposed |
 | Compresión de contexto | Headroom | https://github.com/headroomlabs-ai/headroom | cli | adopted |
+| Gestión de paquetes | [pnpm](pnpm.md) | https://pnpm.io/ | cli | adopted |
 
 ## Headroom
 

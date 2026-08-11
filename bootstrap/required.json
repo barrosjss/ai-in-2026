@@ -3,6 +3,7 @@
     "required/headroom"
   ],
   "standards": [
-    "standards/tooling/INDEX.md"
+    "standards/tooling/INDEX.md",
+    "standards/tooling/pnpm.md"
   ]
 }
