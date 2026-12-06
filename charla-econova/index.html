@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA y no-code</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: directo, de taller; habla un fundador a emprendedores, sin humo.
+   IDEA: un tablero de decisiones en vivo: el público elige y el MVP se arma en pantalla.
+   PICTURE: tarjetas de opción grandes sobre campos naranja; la ecuación conocimiento × IA.
+   COLOUR and TYPE: blanco, tinta casi negra, naranja FOMO #ff5b1f; Plus Jakarta Sans.
+   LAYOUT: una diapositiva a pantalla completa, texto a la izquierda, tamaños en vmin para el proyector. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#141414,#f4f1ee);--mute:light-dark(#6b6b6b,#a19c98);--line:light-dark(#e7e4e1,#2a2826);--card:light-dark(#fff,#1b1a19);--or:#ff5b1f;--or2:#e5470d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow:hidden}
+.deck{position:fixed;inset:0}
+.s{position:absolute;inset:0;padding:7vmin 8vmin 12vmin;display:flex;flex-direction:column;justify-content:center;gap:3.2vmin;opacity:0;visibility:hidden;transform:translateY(2vmin);transition:opacity .35s,transform .35s,visibility .35s;overflow:auto}
+.s.on{opacity:1;visibility:visible;transform:none}
+.s.hot{background:var(--or);color:#fff;--mute:rgba(255,255,255,.82)}
+.s.ink{background:#141414;color:#f4f1ee;--mute:#a19c98}
+.k{font-size:clamp(14px,2.1vmin,22px);font-weight:700;color:var(--or)}
+.hot .k{color:#141414}
+h1,h2{margin:0;line-height:1.05;text-wrap:balance;font-weight:800;letter-spacing:-.02em}
+h1{font-size:clamp(36px,9vmin,120px)}
+h2{font-size:clamp(30px,6.6vmin,84px);max-width:22ch}
+p.l{margin:0;font-size:clamp(17px,3vmin,34px);max-width:38ch;color:var(--mute);text-wrap:pretty}
+p.l b{color:var(--ink);font-weight:700}
+.hot p.l b,.ink p.l b{color:inherit}
+.who{display:flex;gap:2.4vmin;align-items:center;margin-top:2vmin;font-size:clamp(15px,2.4vmin,26px)}
+.who b{display:block}.who span{color:var(--mute)}
+.dot{width:7vmin;height:7vmin;min-width:44px;min-height:44px;border-radius:50%;background:var(--or);display:grid;place-items:center;color:#fff;font-weight:800;font-size:clamp(16px,2.6vmin,30px)}
+.big{font-size:clamp(40px,12vmin,170px);font-weight:800;line-height:.95;letter-spacing:-.04em}
+.big em{font-style:normal;color:var(--or)}
+.eq{display:flex;flex-wrap:wrap;align-items:baseline;gap:2vmin 3vmin;font-size:clamp(28px,7.5vmin,100px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.eq i{font-style:normal;color:var(--mute);font-weight:500}
+.eq .z{color:var(--or)}
+.row{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:2.4vmin}
+.opt{all:unset;box-sizing:border-box;cursor:pointer;position:relative;background:var(--card);color:var(--ink);border-radius:2.4vmin;padding:3.2vmin;display:flex;flex-direction:column;gap:1.4vmin;min-height:44px;box-shadow:0 1px 0 rgba(0,0,0,.06),0 1.4vmin 3vmin rgba(0,0,0,.12);transition:transform .2s,opacity .25s,box-shadow .2s}
+.hot .opt{background:#fff;color:#141414}
+.opt:hover{transform:translateY(-.6vmin)}
+.opt:focus-visible{outline:4px solid #141414;outline-offset:4px}
+.opt .n{width:5.4vmin;height:5.4vmin;min-width:34px;min-height:34px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-weight:800;font-size:clamp(14px,2.2vmin,24px)}
+.opt h3{margin:0;font-size:clamp(19px,3.4vmin,40px);line-height:1.1;font-weight:800}
+.opt .pl{font-size:clamp(13px,2vmin,22px);color:var(--or2);font-weight:700}
+.opt p{margin:0;font-size:clamp(14px,2.2vmin,24px);color:#5e5a57;line-height:1.35}
+.ink .opt p,.s:not(.hot) .opt p{color:var(--mute)}
+.picked .opt{opacity:.38;transform:scale(.97)}
+.picked .opt.sel{opacity:1;transform:translateY(-1vmin);box-shadow:0 0 0 .7vmin #141414,0 2vmin 4vmin rgba(0,0,0,.25)}
+.s:not(.hot) .picked .opt.sel{box-shadow:0 0 0 .6vmin var(--or),0 2vmin 4vmin rgba(0,0,0,.15)}
+.opt .ok{position:absolute;top:2.4vmin;right:2.4vmin;background:#141414;color:#fff;border-radius:99px;padding:.6vmin 1.8vmin;font-size:clamp(12px,1.8vmin,20px);font-weight:700;display:none}
+.opt.sel .ok{display:block}
+.tools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2vmin}
+.tool{all:unset;cursor:pointer;box-sizing:border-box;border-top:.8vmin solid var(--or);padding:2.2vmin 0 0;display:flex;flex-direction:column;gap:1.2vmin;transition:opacity .25s}
+.tool:focus-visible{outline:3px solid var(--or);outline-offset:6px}
+.tool h3{margin:0;font-size:clamp(17px,3vmin,34px);line-height:1.1}
+.tool p{margin:0;color:var(--mute);font-size:clamp(13px,2vmin,22px);line-height:1.35}
+.tool ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:.8vmin}
+.tool li{background:var(--line);border-radius:99px;padding:.4vmin 1.4vmin;font-size:clamp(12px,1.8vmin,19px);font-weight:700}
+.tools.focus .tool:not(.sel){opacity:.25}
+.mvp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:4vmin;align-items:start}
+.facts{display:grid;gap:2.2vmin;margin:0}
+.facts div{border-top:2px solid var(--line);padding-top:1.4vmin}
+.facts dt{font-size:clamp(12px,1.9vmin,20px);color:var(--mute);font-weight:700}
+.facts dd{margin:0;font-size:clamp(17px,3vmin,34px);font-weight:800;line-height:1.15}
+.facts dd.empty{color:var(--mute);font-weight:500}
+.prompt{background:#141414;color:#f4f1ee;border-radius:2vmin;padding:3vmin;font-size:clamp(13px,2vmin,22px);line-height:1.45;white-space:pre-wrap;position:relative}
+.prompt b{color:var(--or)}
+.btn{all:unset;cursor:pointer;box-sizing:border-box;min-height:44px;min-width:44px;padding:0 16px;border-radius:99px;display:inline-grid;place-items:center;font-weight:700;font-size:15px;background:var(--line);color:var(--ink)}
+.btn:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.btn.cp{position:absolute;top:1.6vmin;right:1.6vmin;background:var(--or);color:#fff}
+.list{margin:0;padding:0;list-style:none;display:grid;gap:2vmin;counter-reset:c}
+.list li{font-size:clamp(18px,3.4vmin,40px);font-weight:700;line-height:1.15;display:flex;gap:2.4vmin;align-items:baseline}
+.list li span{color:var(--or);font-weight:800}
+.list button{all:unset;cursor:pointer;display:flex;gap:2.4vmin;align-items:baseline}
+.list button:hover{color:var(--or)}.list button:focus-visible{outline:3px solid var(--or);outline-offset:4px}
+.tog{display:inline-flex;align-self:flex-start;background:var(--line);border-radius:99px;padding:5px}
+.ink .tog{background:#2a2826}
+.tog button{all:unset;cursor:pointer;min-height:44px;padding:0 2.6vmin;border-radius:99px;font-weight:700;font-size:clamp(14px,2.1vmin,22px);display:grid;place-items:center}
+.tog button.on{background:var(--or);color:#fff}
+.tog button:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:2.4vmin;align-items:start}
+.chat{border-radius:2vmin;padding:2.6vmin 3vmin;font-size:clamp(14px,2.3vmin,26px);line-height:1.4;background:var(--line);white-space:pre-wrap}
+.chat.ai{background:#141414;color:#f4f1ee}
+.chat small{display:block;font-size:clamp(12px,1.7vmin,18px);font-weight:700;color:var(--or);margin-bottom:1vmin}
+.chips{display:flex;flex-wrap:wrap;gap:1.2vmin;min-height:5vmin}
+.chips span{background:var(--or);color:#fff;border-radius:99px;padding:.8vmin 2vmin;font-weight:700;font-size:clamp(13px,2vmin,22px)}
+.md{margin:0;border-radius:2vmin;padding:2.6vmin 3vmin;font-size:clamp(13px,2.1vmin,24px);line-height:1.45;background:#141414;color:#f4f1ee;font-family:ui-monospace,Menlo,monospace;white-space:pre-wrap}
+.md.out{background:var(--card);color:var(--ink);font-family:inherit;border:2px solid var(--line);white-space:normal}
+.md.out h4{margin:0 0 1vmin;font-size:1.5em;line-height:1.1}.md.out h5{margin:1.6vmin 0 .6vmin;font-size:1.1em;color:var(--or)}
+.md.out ul{margin:0;padding-left:1.2em}.md.out p{margin:0}
+.ds{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:3vmin;align-items:center}
+.kit p{margin:0 0 1.4vmin;font-size:clamp(14px,2.3vmin,26px);color:var(--mute);line-height:1.35}.kit p b{color:var(--ink)}
+.sw{display:flex;gap:1vmin;margin-bottom:2vmin}.sw i{width:6vmin;height:6vmin;min-width:32px;min-height:32px;border-radius:50%;border:1px solid var(--line)}
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6vmin}
+.post{aspect-ratio:4/5;border-radius:1.6vmin;padding:2vmin;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transition:background .4s,color .4s,font-family .4s,border-radius .4s}
+.post b{font-size:clamp(15px,3vmin,36px);line-height:1.05}
+.post span{font-size:clamp(11px,1.7vmin,18px);font-weight:700}
+.post em{font-style:normal;align-self:flex-start;padding:.6vmin 1.6vmin;border-radius:99px;font-size:clamp(11px,1.7vmin,18px);font-weight:800}
+.mcp{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,.5fr) minmax(0,1.6fr);align-items:center;gap:2vmin}
+.hub{background:#141414;color:#f4f1ee;border-radius:2.4vmin;padding:3vmin;display:grid;gap:.6vmin;font-size:clamp(16px,3vmin,34px);line-height:1.1}
+.hub span{font-size:.6em;color:#a19c98}
+.wire{height:.8vmin;min-height:4px;background:var(--or);position:relative;display:grid;place-items:center}
+.wire span{background:var(--or);color:#fff;font-weight:800;padding:.6vmin 1.8vmin;border-radius:99px;font-size:clamp(13px,2.2vmin,24px)}
+.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4vmin}
+.app{all:unset;cursor:pointer;box-sizing:border-box;min-height:44px;border:2px dashed var(--line);border-radius:1.6vmin;padding:1.8vmin;font-weight:700;font-size:clamp(13px,2.2vmin,24px);text-align:center;color:var(--mute);transition:all .25s}
+.app.on{border:2px solid var(--or);background:var(--or);color:#fff}
+.app:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:8px;padding:10px max(2vw,12px);z-index:5;transition:opacity .3s}
+.bar.idle{opacity:0}
+.bar .ct{margin-inline:auto 6px;font-weight:700;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.prog{position:fixed;left:0;top:0;height:5px;background:var(--or);z-index:6;transition:width .35s}
+.hint{font-size:clamp(12px,1.8vmin,18px);color:var(--mute)}
+.twist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3vmin}
+.tw{border-top:.8vmin solid var(--or);padding-top:2vmin;display:flex;flex-direction:column;gap:1.2vmin}
+.tw h3{margin:0;font-size:clamp(18px,3.2vmin,36px);line-height:1.1}
+.tw .was{font-size:clamp(13px,2vmin,22px);color:var(--mute);line-height:1.35}
+.tw .was b{display:block;font-size:.8em;letter-spacing:.02em}
+.tw .now{font-size:clamp(15px,2.5vmin,28px);font-weight:700;line-height:1.3}
+.tw .now b{display:block;font-size:.72em;color:var(--or)}
+.tw small{color:var(--mute);font-size:clamp(12px,1.8vmin,20px);line-height:1.35}
+@media(max-width:760px){.twist,.duo,.ds,.mcp{grid-template-columns:minmax(0,1fr)}.wire{height:auto;background:none}.row,.tools,.mvp{grid-template-columns:minmax(0,1fr)}.s{justify-content:flex-start;padding:28px 20px 90px}.opt .ok{top:12px;right:12px}}
+@media(prefers-reduced-motion:reduce){.s,.opt,.tool,.prog{transition:none}}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<main class="deck" id="deck">
+
+<section class="s">
+  <div class="k">Startup Week · Hackathon Econova</div>
+  <h1>IA y no-code:<br>construir lo justo</h1>
+  <p class="l">Un taller para salir con un MVP en la cabeza y las herramientas en la mano.</p>
+  <div class="who"><div class="dot">JB</div><div><b>Jesús Barros</b><span>COO &amp; Co-Founder, FOMO</span></div></div>
+</section>
+
+<section class="s ink">
+  <div class="k">Empecemos con la verdad</div>
+  <h2>No todo se sostiene con inteligencia artificial. Y no todo lo necesita.</h2>
+  <p class="l">No se empeñen en que la IA les va a solucionar la vida. <b>No va a ser así.</b></p>
+</section>
+
+<section class="s">
+  <div class="k">O por lo menos no, si…</div>
+  <div class="eq"><span>Conocimiento</span><i>×</i><span class="z">IA</span><i>=</i><span>resultado</span></div>
+  <div class="eq" style="font-size:clamp(22px,5vmin,64px)"><span>0</span><i>×</i><span class="z">IA</span><i>=</i><span>0</span></div>
+  <p class="l">La IA multiplica lo que ya sabes. Para sacarle el jugo y lograr verdaderas locuras, hay que saber qué pedirle. <b>Por eso estamos aquí.</b></p>
+</section>
+
+<section class="s">
+  <div class="k">¿Entonces qué necesito saber?</div>
+  <h2>Herramientas, y para qué sirve cada una</h2>
+  <div class="tools" id="tools"></div>
+  <p class="hint">Toca una categoría para resaltarla.</p>
+</section>
+
+<section class="s ink">
+  <div class="k">Antes de construir</div>
+  <h2>Cuatro conceptos que cambian cómo usas la IA</h2>
+  <ol class="list" id="idx"></ol>
+  <p class="hint">Toca un concepto para saltar a él.</p>
+</section>
+
+<section class="s" id="c-ctx">
+  <div class="k">Concepto 1 · Contexto</div>
+  <h2>Contexto es todo lo que la IA sabe de ti antes de responder</h2>
+  <div class="tog" id="ctxTog"><button type="button" data-v="0" class="on">Sin contexto</button><button type="button" data-v="1">Con contexto</button></div>
+  <div class="duo">
+    <div class="chat" id="ctxQ"></div>
+    <div class="chat ai" id="ctxA"></div>
+  </div>
+  <div class="chips" id="ctxI"></div>
+</section>
+
+<section class="s ink">
+  <div class="k">Por eso empezamos por lo obvio</div>
+  <p class="big">Para la IA, el objetivo es <em>contexto</em>.</p>
+  <p class="l">Sin un objetivo claro, la mejor herramienta del mundo te da respuestas genéricas.</p>
+</section>
+
+<section class="s" id="c-md">
+  <div class="k">Concepto 2 · Markdown</div>
+  <h2>Markdown: texto simple con un poco de estructura</h2>
+  <div class="duo">
+    <pre class="md" id="mdRaw"></pre>
+    <div class="md out" id="mdOut"></div>
+  </div>
+  <p class="l">Es el idioma en que la IA lee y escribe mejor. Un archivo <b>.md</b> con tu negocio, tus reglas y tu tono es contexto que reutilizas en cada conversación.</p>
+</section>
+
+<section class="s" id="c-ds">
+  <div class="k">Concepto 3 · Sistema de diseño</div>
+  <h2>Un sistema de diseño son las reglas para que todo se vea como tú</h2>
+  <div class="tog" id="dsTog"><button type="button" data-v="0" class="on">Sin sistema</button><button type="button" data-v="1">Con kit de marca</button></div>
+  <div class="ds">
+    <div class="kit">
+      <div class="sw"><i style="background:#1f7a3a"></i><i style="background:#ffb000"></i><i style="background:#e63b2e"></i><i style="background:#fff7e6"></i></div>
+      <p><b>Colores, tipografías, logo y tono.</b> Canva lo resuelve con el kit de marca: lo defines una vez y cada pieza nueva ya sale con tu identidad.</p>
+      <p>Con la IA pasa igual: le entregas tu sistema como contexto y deja de inventar estilos.</p>
+    </div>
+    <div class="posts" id="posts"></div>
+  </div>
+</section>
+
+<section class="s" id="c-mcp">
+  <div class="k">Concepto 4 · MCP</div>
+  <h2>MCP: el enchufe universal entre la IA y tus herramientas</h2>
+  <div class="mcp">
+    <div class="hub"><b>Tu asistente de IA</b><span>Claude, ChatGPT…</span></div>
+    <div class="wire"><span>MCP</span></div>
+    <div class="apps" id="apps"></div>
+  </div>
+  <p class="l" id="mcpSay">Model Context Protocol es un estándar abierto. Como un USB-C: una sola forma de conectar la IA con tus apps para que lea tus datos y haga cosas por ti. <b>Toca una app para conectarla.</b></p>
+</section>
+
+<section class="s">
+  <div class="k">La palabra de hoy</div>
+  <p class="big"><em>Rentable.</em></p>
+  <p class="l">Y no confundan rentabilidad con plata. Rentabilidad es <b>sostenibilidad</b>: que lo que construyes pueda seguir vivo. Para eso no hace falta lo último de lo último, sino <b>resolver y hacer como mínimo una cosa bien.</b></p>
+</section>
+
+<section class="s ink">
+  <div class="k">La cuenta que nadie hace</div>
+  <div class="eq"><span>Gran producto</span><i>−</i><span class="z">ingresos</span><i>=</i><span>desarrollo perdido</span></div>
+  <p class="l">Pueden hacer un producto increíble, hasta un videojuego. Pero como mínimo necesita un servidor, o tan siquiera un dominio, y eso cuesta cada mes. <b>Si no tiene cómo sostenerse, todo lo que invirtieron se pierde.</b></p>
+</section>
+
+<section class="s">
+  <div class="k">No reinventen la rueda</div>
+  <h2>Tomen lo que ya existe y pónganle lo que nadie tiene</h2>
+  <div class="twist">
+    <div class="tw"><h3>Fruver</h3><p class="was"><b>Ya existe</b>Sistemas de inventario, hay muchos.</p><p class="now"><b>+ Lo que da valor</b>Saber cuántos días de frescura le quedan a cada lote.</p></div>
+    <div class="tw"><h3>Postres</h3><p class="was"><b>Ya existe</b>El mismo chatbot de siempre por WhatsApp e Instagram.</p><p class="now"><b>+ Lo que da valor</b>Un descuento automático por cada cierta cantidad de pedidos.</p></div>
+    <div class="tw"><h3>Barbería</h3><p class="was"><b>Ya existe</b>Agendas y descuentos. Pero si el barbero es bueno, el cliente vuelve sin descuento.</p><p class="now"><b>+ Lo que da valor</b>Recomendar los cortes de moda y los productos para mantenerlos: cera, laca y lo que haga falta.</p></div>
+  </div>
+  <p class="l">Eso es innovar de verdad: no otro sistema más, sino <b>el detalle por el que alguien sí paga.</b></p>
+</section>
+
+<section class="s hot" data-vote="ex">
+  <div class="k">Hito 1 · Ustedes eligen</div>
+  <h2>¿Qué negocio vamos a ayudar hoy?</h2>
+  <div class="row" id="ex"></div>
+  <p class="hint">Teclas 1, 2, 3 para elegir · 0 para borrar</p>
+</section>
+
+<section class="s hot" data-vote="obj">
+  <div class="k" id="objK">Hito 2 · El objetivo</div>
+  <h2>¿Cuál es la única cosa que debe hacer bien?</h2>
+  <div class="row" id="obj"></div>
+  <p class="hint" id="objH">Teclas 1, 2, 3 para elegir · 0 para borrar</p>
+</section>
+
+<section class="s hot" data-vote="way">
+  <div class="k">Hito 3 · Las herramientas</div>
+  <h2>¿Con qué lo construimos?</h2>
+  <div class="row" id="way"></div>
+  <p class="hint">Teclas 1, 2, 3 para elegir · 0 para borrar</p>
+</section>
+
+<section class="s">
+  <div class="k">Lo que decidimos juntos</div>
+  <div class="mvp">
+    <dl class="facts" id="facts"></dl>
+    <div class="prompt" id="prompt"><button class="btn cp" id="copy" type="button">Copiar</button><div id="ptxt"></div></div>
+  </div>
+</section>
+
+<section class="s ink">
+  <div class="k">Ahora sí</div>
+  <h2>Lo construimos en vivo</h2>
+  <ul class="list" id="steps"></ul>
+</section>
+
+</main>
+
+<nav class="bar" id="bar">
+  <button class="btn" id="prev" type="button" aria-label="Anterior">←</button>
+  <button class="btn" id="next" type="button" aria-label="Siguiente">→</button>
+  <span class="ct" id="ct"></span>
+  <button class="btn" id="reset" type="button">Reiniciar votos</button>
+  <button class="btn" id="fs" type="button">Pantalla completa</button>
+</nav>
+
+<script>
+{
+const TOOLS=[
+ {t:'Pensar y escribir',d:'Ordenar ideas, investigar, redactar textos y analizar datos.',x:['Claude','ChatGPT','Gemini']},
+ {t:'Crear interfaces',d:'Una app o página web a partir de una descripción.',x:['Lovable','v0','Bolt']},
+ {t:'Guardar datos',d:'Clientes, pedidos, inventario: la memoria del negocio.',x:['Google Sheets','Airtable','Supabase']},
+ {t:'Automatizar',d:'Que una cosa dispare otra sin que nadie la haga a mano.',x:['n8n','Make','Zapier']},
+ {t:'Captar y vender',d:'Formularios, catálogos, mensajes y piezas gráficas.',x:['WhatsApp Business','Tally','Canva']}
+];
+const EX=[
+ {id:'fruver',t:'Fruver del Centro',pl:'Centro de Barranquilla',d:'Local de frutas y verduras con clientes de paso y de barrio. Bota fruta cada semana y vende solo a quien pasa por el frente.'},
+ {id:'barber',t:'Barbería de barrio',pl:'Olaya Herrera, Cartagena',d:'Tres sillas y clientes fijos. Las citas se pierden en el chat y entre semana hay horas muertas.'},
+ {id:'dulce',t:'Postres por Instagram',pl:'Desde casa, Cartagena',d:'Tortas por encargo y pedidos por DM. Responde lo mismo 50 veces al día y no sabe qué postre deja más plata.'}
+];
+const OBJ={
+ fruver:[
+  {t:'Pedidos a domicilio sin perder ninguno',d:'El cliente pide por WhatsApp y el pedido queda registrado, con dirección y total.'},
+  {t:'Saber cuánta frescura le queda a cada lote',d:'Cada lote con su fecha de llegada y los días que aguanta: qué vender primero y qué rematar antes de botarlo.'},
+  {t:'Que el cliente vuelva',d:'Una lista de difusión con la oferta del día para los vecinos.'}],
+ barber:[
+  {t:'Que el cliente reserve solo',d:'Una agenda en línea con los horarios libres de cada barbero.'},
+  {t:'Recomendar el corte que está de moda',d:'Los cortes en tendencia y la lista de productos para mantener cada uno: cera, laca y demás.'},
+  {t:'Que nadie falte a su cita',d:'Recordatorio automático el día anterior, con opción de mover la hora.'}],
+ dulce:[
+  {t:'Pedidos sin responder DM por DM',d:'Un catálogo con precios y un formulario de pedido.'},
+  {t:'Saber qué postre deja más ganancia',d:'Costos de ingredientes contra precio de venta, postre por postre.'},
+  {t:'Un chatbot que premia al cliente fiel',d:'Contesta precios y tiempos por WhatsApp e Instagram, y da un descuento cada cierta cantidad de pedidos.'}]
+};
+const WAY=[
+ {t:'Sin código puro',pl:'Formulario + hoja de cálculo',d:'Lo más rápido y barato. Ideal para validar esta misma semana.',x:'Tally, Google Sheets y WhatsApp Business'},
+ {t:'App generada con IA',pl:'Describes la app y la IA la arma',d:'Se ve como un producto real. Requiere afinar el prompt y revisar.',x:'Lovable o v0 con Supabase'},
+ {t:'Automatización con IA',pl:'Flujos que trabajan solos',d:'El trabajo repetitivo pasa solo y un asistente responde por ti.',x:'n8n o Make con Claude'}
+];
+const STEPS=['Escribimos el contexto: el negocio, el problema, el objetivo','Armamos la primera versión con la herramienta elegida','Le metemos datos reales, no de ejemplo','La probamos como si fuéramos el cliente','Decidimos qué quitar: lo que no se ve en la demo no existe'];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let st={ex:null,obj:null,way:null};
+try{st=Object.assign(st,JSON.parse(localStorage.getItem('econova-votos')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('econova-votos',JSON.stringify(st))}catch(e){}};
+
+$('tools').innerHTML=TOOLS.map((t,i)=>`<button class="tool" data-i="${i}" type="button"><h3>${t.t}</h3><p>${t.d}</p><ul>${t.x.map(x=>`<li>${x}</li>`).join('')}</ul></button>`).join('');
+$('tools').addEventListener('click',e=>{const b=e.target.closest('.tool');if(!b)return;const was=b.classList.contains('sel');$('tools').querySelectorAll('.tool').forEach(x=>x.classList.remove('sel'));$('tools').classList.toggle('focus',!was);if(!was)b.classList.add('sel')});
+$('steps').innerHTML=STEPS.map((s,i)=>`<li><span>${i+1}</span>${s}</li>`).join('');
+
+// Índice de conceptos
+const IDX=[['c-ctx','Contexto'],['c-md','Markdown'],['c-ds','Sistemas de diseño'],['c-mcp','MCP']];
+$('idx').innerHTML=IDX.map(([id,t],i)=>`<li><button type="button" data-go="${id}"><span>${i+1}</span>${t}</button></li>`).join('');
+$('idx').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(S.indexOf($(b.dataset.go)))});
+
+// Concepto 1: contexto
+const CTX=[
+ {q:'Escríbeme un mensaje para vender más.',a:'¡Claro! Aquí tienes una idea:\n\n"¡No te pierdas nuestras increíbles ofertas! Calidad y buen precio en un solo lugar. ¡Visítanos hoy!"',i:[]},
+ {q:'Tengo un fruver en el centro de Barranquilla. Quiero que los vecinos me pidan a domicilio por WhatsApp. Hoy me sobró mucho mango. Escribe un mensaje corto para mi lista de difusión, en tono cercano y costeño.',a:'"¡Buenas, vecino! 🥭 Hoy tenemos mango de azúcar bien maduro, perfecto pa\' jugo o pa\' comérselo así. Escríbenos por aquí y te lo llevamos a la casa. ¡Pide antes de las 5 y te llega hoy mismo!"',i:['Quién eres','Dónde estás','Qué quieres lograr','Qué pasó hoy','Canal','Tono']}
+];
+function ctx(v){const c=CTX[v];$('ctxTog').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.v===v));$('ctxQ').innerHTML='<small>Tú</small>'+esc(c.q);$('ctxA').innerHTML='<small>IA</small>'+esc(c.a);$('ctxI').innerHTML=c.i.map(x=>`<span>${x}</span>`).join('')}
+$('ctxTog').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ctx(+b.dataset.v)});ctx(0);
+
+// Concepto 2: markdown
+$('mdRaw').textContent=`# Fruver del Centro
+
+## Objetivo
+Recibir pedidos a domicilio
+por WhatsApp sin perder ninguno.
+
+## Reglas
+- Tono **cercano** y costeño
+- Domicilios solo en el Centro
+- Nunca prometer precios`;
+$('mdOut').innerHTML='<h4>Fruver del Centro</h4><h5>Objetivo</h5><p>Recibir pedidos a domicilio por WhatsApp sin perder ninguno.</p><h5>Reglas</h5><ul><li>Tono <b>cercano</b> y costeño</li><li>Domicilios solo en el Centro</li><li>Nunca prometer precios</li></ul>';
+
+// Concepto 3: sistema de diseño
+const POSTS=[['Mango de temporada','Hoy','Pide ya'],['Domicilio en el Centro','Lun a sáb','Escríbenos'],['Combo jugo semanal','Nuevo','Pregunta']];
+const OFF=[{bg:'#7b2ff7',c:'#fff',f:'Georgia,serif',r:'0',a:'#00e0ff',ac:'#141414'},{bg:'#ffe600',c:'#d10000',f:'Impact,sans-serif',r:'40px',a:'#d10000',ac:'#fff'},{bg:'#e8e8e8',c:'#333',f:'"Comic Sans MS",cursive',r:'6px',a:'#3b7dd8',ac:'#fff'}];
+const ON={bg:'#1f7a3a',c:'#fff7e6',f:'"Plus Jakarta Sans",sans-serif',r:'1.6vmin',a:'#ffb000',ac:'#141414'};
+function ds(v){$('dsTog').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.v===v));$('posts').innerHTML=POSTS.map((p,i)=>{const s=v?ON:OFF[i];return `<div class="post" style="background:${s.bg};color:${s.c};font-family:${s.f};border-radius:${s.r}"><span>${v?'Fruver del Centro · ':''}${p[1]}</span><b>${p[0]}</b><em style="background:${s.a};color:${s.ac}">${p[2]}</em></div>`}).join('')}
+$('dsTog').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ds(+b.dataset.v)});ds(0);
+
+// Concepto 4: MCP
+const APPS=[['Google Drive','“Busca la factura del proveedor de la semana pasada.”'],['Gmail','“Responde a los pedidos que llegaron hoy.”'],['Calendario','“Agenda la entrega del jueves a las 8.”'],['Google Sheets','“¿Qué fruta se vendió menos este mes?”'],['Canva','“Hazme el post de la oferta con mi kit de marca.”'],['Figma','“Pasa este diseño a una página web.”']];
+$('apps').innerHTML=APPS.map((a,i)=>`<button class="app" type="button" data-i="${i}">${a[0]}</button>`).join('');
+$('apps').addEventListener('click',e=>{const b=e.target.closest('.app');if(!b)return;b.classList.toggle('on');const a=APPS[+b.dataset.i];$('mcpSay').innerHTML=b.classList.contains('on')?`<b>${esc(a[0])} conectado.</b> Ahora le puedes pedir: ${esc(a[1])}`:'Model Context Protocol es un estándar abierto. Como un USB-C: una sola forma de conectar la IA con tus apps para que lea tus datos y haga cosas por ti. <b>Toca una app para conectarla.</b>'});
+
+const card=(o,i,on)=>`<button class="opt${on?' sel':''}" data-i="${i}" type="button" aria-pressed="${on}"><span class="ok">Elegido</span><span class="n">${i+1}</span>${o.pl?`<span class="pl">${esc(o.pl)}</span>`:''}<h3>${esc(o.t)}</h3><p>${esc(o.d)}</p>${o.x?`<p><b>${esc(o.x)}</b></p>`:''}</button>`;
+const objs=()=>st.ex!=null?OBJ[EX[st.ex].id]:null;
+
+function render(){
+ const box=(id,list,v)=>{$(id).innerHTML=list.map((o,i)=>card(o,i,v===i)).join('');$(id).classList.toggle('picked',v!=null)};
+ box('ex',EX,st.ex);
+ const ob=objs();
+ if(ob){box('obj',ob,st.obj);$('objK').textContent='Hito 2 · El objetivo de '+EX[st.ex].t;$('objH').textContent='Teclas 1, 2, 3 para elegir · 0 para borrar'}
+ else{$('obj').innerHTML='';$('obj').classList.remove('picked');$('objK').textContent='Hito 2 · El objetivo';$('objH').textContent='Primero elijan el negocio en el hito 1.'}
+ box('way',WAY,st.way);
+ const e=st.ex!=null?EX[st.ex]:null,o=ob&&st.obj!=null?ob[st.obj]:null,w=st.way!=null?WAY[st.way]:null;
+ const f=[['Negocio',e&&`${e.t}, ${e.pl}`],['Lo único que debe hacer bien',o&&o.t],['Cómo lo construimos',w&&`${w.t}: ${w.x}`]];
+ $('facts').innerHTML=f.map(([k,v])=>`<div><dt>${k}</dt><dd class="${v?'':'empty'}">${v?esc(v):'Sin elegir todavía'}</dd></div>`).join('');
+ $('ptxt').innerHTML=e&&o&&w
+  ?`<b>Contexto:</b> Tengo un negocio: ${esc(e.t)} (${esc(e.pl)}). ${esc(e.d)}\n\n<b>Objetivo:</b> ${esc(o.t)}. ${esc(o.d)}\n\n<b>Restricciones:</b> Presupuesto casi cero, sin programadores, tiene que funcionar esta semana. Herramientas: ${esc(w.x)}.\n\n<b>Pídele:</b> Dame el plan paso a paso para el MVP más pequeño que cumpla solo este objetivo, y dime qué dejar por fuera.`
+  :'<b>El prompt se arma solo</b> cuando el público complete los tres hitos.\n\nFíjense: el objetivo es lo que convierte una pregunta genérica en una respuesta útil.';
+}
+render();
+
+const S=[...document.querySelectorAll('.s')];
+let cur=0;
+try{const h=+(location.hash.match(/^#s(\d+)$/)||[])[1];if(h>=1&&h<=S.length)cur=h-1}catch(e){}
+function go(n){cur=Math.max(0,Math.min(S.length-1,n));S.forEach((s,i)=>s.classList.toggle('on',i===cur));$('ct').textContent=`${cur+1} / ${S.length}`;$('prog').style.width=((cur+1)/S.length*100)+'%';try{history.replaceState(null,'','#s'+(cur+1))}catch(e){}}
+go(cur);
+
+function pick(key,i){
+ const len=key==='obj'?(objs()||[]).length:(key==='ex'?EX:WAY).length;
+ if(i!=null&&i>=len)return;
+ st[key]=st[key]===i?null:i;
+ if(key==='ex')st.obj=null;
+ save();render();
+}
+document.querySelectorAll('[data-vote]').forEach(s=>s.addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)pick(s.dataset.vote,+b.dataset.i)}));
+
+$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
+$('reset').onclick=()=>{st={ex:null,obj:null,way:null};save();render()};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('ptxt').textContent);$('copy').textContent='Copiado'}catch(e){$('copy').textContent='No se pudo copiar'}setTimeout(()=>$('copy').textContent='Copiar',1600)};
+async function fs(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){$('fs').textContent='No disponible aquí'}}
+$('fs').onclick=fs;
+document.addEventListener('fullscreenchange',()=>{$('fs').textContent=document.fullscreenElement?'Salir':'Pantalla completa'});
+
+document.addEventListener('keydown',e=>{
+ if(e.metaKey||e.ctrlKey||e.altKey)return;
+ const k=e.key;
+ if(['ArrowRight','PageDown',' '].includes(k)){e.preventDefault();go(cur+1)}
+ else if(['ArrowLeft','PageUp'].includes(k)){e.preventDefault();go(cur-1)}
+ else if(k==='Home')go(0);else if(k==='End')go(S.length-1);
+ else if(k==='f'||k==='F')fs();
+ else{const v=S[cur].dataset.vote;if(v&&/^[0-3]$/.test(k))k==='0'?(st[v]=null,v==='ex'&&(st.obj=null),save(),render()):pick(v,+k-1)}
+});
+
+let t;const wake=()=>{$('bar').classList.remove('idle');clearTimeout(t);t=setTimeout(()=>$('bar').classList.add('idle'),2500)};
+document.addEventListener('mousemove',wake);document.addEventListener('keydown',wake);wake();
+}
+</script>
+</body>
+</html>
