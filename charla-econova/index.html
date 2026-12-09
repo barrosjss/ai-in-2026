@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IA y no-code</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: directo, de taller; habla un fundador a emprendedores, sin humo.
    IDEA: un tablero de decisiones en vivo: el público elige y el MVP se arma en pantalla.
@@ -124,6 +124,103 @@ p.l b{color:var(--ink);font-weight:700}
 .tw small{color:var(--mute);font-size:clamp(12px,1.8vmin,20px);line-height:1.35}
 @media(max-width:760px){.twist,.duo,.ds,.mcp{grid-template-columns:minmax(0,1fr)}.wire{height:auto;background:none}.row,.tools,.mvp{grid-template-columns:minmax(0,1fr)}.s{justify-content:flex-start;padding:28px 20px 90px}.opt .ok{top:12px;right:12px}}
 @media(prefers-reduced-motion:reduce){.s,.opt,.tool,.prog{transition:none}}
+/* Ventana tipo macOS para las demos simuladas dentro del deck */
+.mac-s{justify-content:flex-start;gap:2vmin;padding-top:6vmin}
+.h2s{font-size:clamp(24px,4.6vmin,56px);max-width:none}
+.mac{flex:1 1 0;min-height:46vmin;display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:1.6vmin;overflow:hidden;box-shadow:0 .4vmin 0 rgba(0,0,0,.04),0 3vmin 7vmin rgba(0,0,0,.16)}
+.mt{display:flex;align-items:flex-end;gap:2vmin;padding:1.2vmin 1.8vmin 0;background:light-dark(#e9e7e5,#242220)}
+.dots{display:flex;gap:.8vmin;align-self:center;padding-bottom:1vmin}
+.dots i{width:1.5vmin;height:1.5vmin;min-width:10px;min-height:10px;border-radius:50%;background:#ff5f57}
+.dots i:nth-child(2){background:#febc2e}.dots i:nth-child(3){background:#28c840}
+.tbs{display:flex;gap:.4vmin;overflow:hidden}
+.tb{all:unset;cursor:pointer;display:flex;align-items:center;gap:1vmin;padding:1vmin 2vmin;min-height:30px;border-radius:1.2vmin 1.2vmin 0 0;font-size:clamp(12px,1.8vmin,19px);font-weight:700;color:var(--mute);white-space:nowrap}
+.tb.on{background:var(--bg);color:var(--ink)}
+.tb:focus-visible{outline:3px solid var(--or);outline-offset:-3px}
+.tb b{width:2.2vmin;height:2.2vmin;min-width:16px;min-height:16px;border-radius:.6vmin;display:grid;place-items:center;color:#fff;font-size:clamp(9px,1.3vmin,13px)}
+.ub{display:flex;align-items:center;gap:1.4vmin;padding:1vmin 1.8vmin;border-bottom:1px solid var(--line)}
+.ub span{flex:1;background:var(--line);border-radius:99px;padding:.6vmin 2vmin;font-size:clamp(12px,1.7vmin,18px);color:var(--mute)}
+.ub span::before{content:"";display:inline-block;width:.9vmin;height:1.1vmin;min-width:7px;min-height:8px;border:2px solid currentColor;border-radius:2px;margin-right:1vmin;vertical-align:-1px}
+.mb{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:2.6vmin;padding:2.4vmin 2.8vmin}
+.mb.full{grid-template-columns:minmax(0,1fr)}
+.mf{padding:.8vmin 2.8vmin;font-size:clamp(11px,1.5vmin,16px);color:var(--mute);border-top:1px solid var(--line)}
+.pq{position:relative;align-self:start;background:var(--line);border-radius:1.8vmin;padding:2vmin 2.4vmin;font-size:clamp(13px,2vmin,22px);line-height:1.45;white-space:pre-wrap;max-height:100%;overflow:auto}
+.pq small{display:block;font-size:clamp(11px,1.6vmin,17px);font-weight:700;color:var(--or);margin-bottom:.8vmin}
+.pq .btn.cp{top:1vmin;right:1vmin;min-height:32px;font-size:13px}
+.pq.typing .tx::after{content:"";display:inline-block;width:.25em;height:1em;background:var(--or);vertical-align:-.15em;margin-left:2px}
+.res{min-height:0;transition:opacity .35s,transform .35s}
+.res.wait{opacity:0;transform:translateY(1vmin)}
+.cap{font-size:clamp(12px,1.8vmin,20px);color:var(--mute);margin:1.2vmin 0 0}
+.miss{display:flex;flex-wrap:wrap;gap:1vmin;margin-top:1.4vmin}
+.miss span{border:2px dashed var(--line);border-radius:99px;padding:.5vmin 1.6vmin;font-size:clamp(12px,1.7vmin,18px);font-weight:700;color:var(--mute)}
+.miss.good span{border:0;background:var(--or);color:#fff}
+.wm{font-family:"Baloo 2","Plus Jakarta Sans",sans-serif;font-weight:800;line-height:.9}
+.lg{display:flex;align-items:center;justify-content:center;gap:1.4vmin;border-radius:1.4vmin;padding:1.8vmin;color:#1f7a3a}
+.lg svg{width:7vmin;height:7vmin;min-width:36px;min-height:36px;flex:none}
+.lg .wm{font-size:clamp(16px,3.4vmin,38px)}.lg .wm small{display:block;font-size:.5em;font-weight:700}
+.lg.v{flex-direction:column;text-align:center}
+.lvs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4vmin}
+.lvs figure{margin:0}.lvs figcaption{font-size:clamp(11px,1.6vmin,17px);color:var(--mute);margin-top:.6vmin;font-weight:700}
+.sws{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1vmin}
+.sws div{border-radius:1.2vmin;padding:1.2vmin;min-height:11vmin;display:flex;flex-direction:column;justify-content:flex-end;font-size:clamp(10px,1.5vmin,16px);font-weight:700;line-height:1.2}
+.sys{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2vmin;margin-top:1.6vmin;font-size:clamp(12px,1.8vmin,19px)}
+.sys h5{margin:0 0 .6vmin;font-size:1em;color:var(--or)}.sys ul{margin:0;padding-left:1.1em;color:var(--mute)}
+.aps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4vmin}
+.ap{border-radius:1.2vmin;overflow:hidden;position:relative;aspect-ratio:16/9;display:grid;place-items:center;font-size:clamp(10px,1.5vmin,16px)}
+.ap em{position:absolute;left:1vmin;bottom:.8vmin;font-style:normal;font-weight:700;background:rgba(0,0,0,.55);color:#fff;border-radius:99px;padding:.2vmin 1.2vmin}
+.ig{background:#1f7a3a;color:#fff7e6;text-align:left;place-items:stretch;padding:1.6vmin;display:flex;flex-direction:column;justify-content:space-between}
+.ig b{font-family:"Baloo 2",sans-serif;font-size:clamp(16px,3.2vmin,36px);line-height:.95;color:#ffb000}
+.ig i{font-style:normal;align-self:flex-start;background:#ffb000;color:#1a2a1f;border-radius:99px;padding:.3vmin 1.4vmin;font-weight:800}
+.ig .lg{justify-content:flex-start;padding:0;color:#fff7e6}.ig .lg svg{width:3.4vmin;height:3.4vmin;min-width:20px;min-height:20px}.ig .lg .wm{font-size:clamp(11px,1.8vmin,20px)}
+.bag{background:#f1ead9}.bag>div{width:42%;height:82%;background:#c9a47a;clip-path:polygon(8% 0,92% 0,100% 100%,0 100%);display:grid;place-items:center}
+.bag>div{align-content:center;justify-items:center;gap:.6vmin}.bag svg{width:5vmin;height:5vmin;min-width:24px;min-height:24px}.bag .wm{font-size:clamp(10px,1.7vmin,19px);color:#1f4d2b}
+.sign{background:linear-gradient(#e9dcc5 0 62%,#cbb89a 62%)}.sign>div{position:absolute;top:10%;left:8%;right:8%;background:#1f7a3a;border-radius:.8vmin;padding:.6vmin}
+.sign .lg{color:#fff7e6;padding:.4vmin}.sign .lg svg{width:4vmin;height:4vmin;min-width:22px;min-height:22px}.sign .wm{font-size:clamp(11px,2vmin,22px)!important}
+.sign span{position:absolute;bottom:0;left:40%;width:20%;height:30%;background:#3b2f25;border-radius:.6vmin .6vmin 0 0}
+.apr{background:#fff7e6}.apr>div{width:38%;height:86%;background:#1f7a3a;clip-path:polygon(25% 0,75% 0,75% 18%,100% 34%,92% 100%,8% 100%,0 34%,25% 18%);display:grid;place-items:center}
+.apr svg{width:5vmin;height:5vmin;min-width:26px;min-height:26px}
+.loco{display:grid;place-items:center;background:light-dark(#fafafa,#1d1c1b);border-radius:1.4vmin;padding:2vmin}
+.loco svg{width:min(100%,44vmin);height:auto}
+.web{border:1px solid var(--line);border-radius:1.2vmin;overflow:hidden;font-size:clamp(10px,1.5vmin,16px);background:#fff;color:#333}
+.web nav{display:flex;gap:2vmin;align-items:center;padding:1vmin 1.6vmin;background:#4a6cf7;color:#fff;font-weight:700}
+.web nav b{margin-right:auto;font-size:1.3em}
+.web .hero{padding:2.4vmin 1.6vmin;background:#eef1ff;text-align:center}
+.web .hero h4{margin:0;font-size:1.8em}.web .hero p{margin:.4vmin 0 1vmin}.web .hero i{font-style:normal;background:#4a6cf7;color:#fff;padding:.4vmin 1.6vmin;border-radius:.6vmin}
+.web .gr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1vmin;padding:1.4vmin}
+.web .gr div{background:#eee;border-radius:.6vmin;padding:4.6vmin .8vmin .8vmin;color:#777}
+.web footer{padding:1vmin 1.6vmin;background:#f3f3f3;color:#888}
+.phone{width:min(100%,34vmin);margin:0 auto;border:1vmin solid #141414;border-radius:3.6vmin;overflow:hidden;background:#fff7e6;color:#1a2a1f;font-size:clamp(11px,1.6vmin,17px)}
+.phone header{background:#1f7a3a;color:#fff7e6;padding:1.4vmin 1.6vmin}.phone header .wm{font-size:1.6em}.phone header small{display:block;opacity:.85}
+.phone ul{list-style:none;margin:0;padding:.6vmin 1.4vmin}
+.phone li{display:flex;align-items:center;gap:1vmin;padding:.9vmin 0;border-bottom:1px solid #eadfc9}
+.phone li span{flex:1;font-weight:700}.phone li small{color:#6b5f4b;white-space:nowrap}
+.phone li i{font-style:normal;width:3.4vmin;height:3.4vmin;min-width:22px;min-height:22px;border-radius:50%;background:#1f7a3a;color:#fff;display:grid;place-items:center;font-weight:800}
+.phone li i.n{background:#ffb000;color:#1a2a1f}
+.phone footer{margin:1vmin 1.4vmin 1.6vmin;background:#25a244;color:#fff;border-radius:99px;padding:1vmin;text-align:center;font-weight:800}
+.lb{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:3vmin;align-items:start}
+.win{border-radius:2vmin;background:#141414;color:#f4f1ee;padding:3vmin}
+.win .rk{display:inline-block;background:var(--or);color:#fff;border-radius:99px;padding:.3vmin 1.6vmin;font-weight:800;font-size:clamp(12px,1.8vmin,19px)}
+.win h4{margin:1.4vmin 0 .4vmin;font-size:clamp(22px,4.6vmin,52px);line-height:1.02;letter-spacing:-.02em}
+.win p{margin:0;color:#a19c98;font-size:clamp(13px,2vmin,22px)}
+.win .sc{font-size:clamp(28px,7vmin,84px);font-weight:800;color:var(--or);line-height:1;margin:1.6vmin 0 .6vmin;font-variant-numeric:tabular-nums}
+.rest{display:grid;gap:1.2vmin}
+.rest div{display:grid;grid-template-columns:4vmin minmax(0,1fr) auto;gap:1.4vmin;align-items:baseline;border-bottom:2px solid var(--line);padding:1vmin 0;font-size:clamp(14px,2.3vmin,26px);font-weight:700}
+.rest div span:first-child{color:var(--mute)}.rest div span:last-child{color:var(--or);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rest p{margin:.6vmin 0 0;color:var(--mute);font-size:clamp(13px,2vmin,22px)}
+.p6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.4vmin}
+.p6 div{border-top:.8vmin solid var(--or);padding-top:1.6vmin}
+.p6 small{display:block;color:var(--mute);font-size:clamp(12px,1.9vmin,20px);font-weight:700}
+.p6 b{display:block;font-size:clamp(20px,4vmin,46px);line-height:1.05;margin:.4vmin 0}
+.p6 span{color:var(--mute);font-size:clamp(12px,1.8vmin,19px)}
+.vs{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:4vmin;align-items:start}
+.vs h3{margin:0 0 1.4vmin;font-size:clamp(17px,3vmin,34px)}
+.vs h3 span{color:var(--or)}
+.vsb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2vmin}
+.vsb>div:first-child{grid-column:span 3}
+.aps.four{grid-template-columns:repeat(4,minmax(0,1fr))}.aps.four .ap{aspect-ratio:4/5}.aps.four .ig b{font-size:clamp(13px,2.2vmin,24px)}
+.pl-out{background:var(--card);border:2px solid var(--line);border-radius:1.6vmin;padding:2vmin 2.4vmin;font-size:clamp(13px,2vmin,22px);line-height:1.4}
+.pl-out h4{margin:0 0 .6vmin;font-size:1.4em}.pl-out h5{margin:1.2vmin 0 .4vmin;color:var(--or);font-size:1em}.pl-out p{margin:0}.pl-out ul{margin:0;padding-left:1.2em}
+@media(max-width:760px){.mb,.lb,.vs,.p6,.sys{grid-template-columns:minmax(0,1fr)}.mac{min-height:70vh}.sws{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.res{transition:none}}
 </style>
 </head>
 <body>
@@ -155,6 +252,19 @@ p.l b{color:var(--ink);font-weight:700}
   <h2>Herramientas, y para qué sirve cada una</h2>
   <div class="tools" id="tools"></div>
   <p class="hint">Toca una categoría para resaltarla.</p>
+</section>
+
+<section class="s mac-s">
+  <div class="k">Qué IA para qué</div>
+  <h2 class="h2s">Cada IA gana en algo distinto</h2>
+  <div class="mac" data-mac="lb" data-frag></div>
+</section>
+
+<section class="s ink">
+  <div class="k">Qué IA para qué</div>
+  <h2>No hay "la mejor IA". Hay la mejor para cada tarea.</h2>
+  <div class="p6" id="pick6"></div>
+  <p class="hint">Arena y Artificial Analysis, 9 de diciembre de 2026. Cambia cada semana.</p>
 </section>
 
 <section class="s ink">
@@ -216,6 +326,36 @@ p.l b{color:var(--ink);font-weight:700}
   <p class="l" id="mcpSay">Model Context Protocol es un estándar abierto. Como un USB-C: una sola forma de conectar la IA con tus apps para que lea tus datos y haga cosas por ti. <b>Toca una app para conectarla.</b></p>
 </section>
 
+<section class="s hot">
+  <div class="k">Demo</div>
+  <h2>La misma IA, dos personas: una a la loca y otra con bases</h2>
+  <p class="l">Mismo negocio, mismas herramientas. Lo único que cambia es lo que saben pedir.</p>
+</section>
+
+<section class="s mac-s">
+  <div class="k">Demo 1 · A la loca</div>
+  <h2 class="h2s">"Hazme un logo"</h2>
+  <div class="mac" data-mac="logoLoco"></div>
+</section>
+
+<section class="s mac-s">
+  <div class="k">Demo 1 · Con bases</div>
+  <h2 class="h2s">Brief, sistema, logo y aplicaciones</h2>
+  <div class="mac" data-mac="logoBien" data-frag></div>
+</section>
+
+<section class="s mac-s">
+  <div class="k">Demo 1 · La diferencia</div>
+  <h2 class="h2s">Mismas herramientas, 15 minutos más de contexto</h2>
+  <div class="vs"><div id="vsA"></div><div id="vsB"></div></div>
+</section>
+
+<section class="s mac-s">
+  <div class="k">Demo 2 · Una app</div>
+  <h2 class="h2s">"Hazme una app" contra un encargo claro</h2>
+  <div class="mac" data-mac="app" data-frag></div>
+</section>
+
 <section class="s">
   <div class="k">La palabra de hoy</div>
   <p class="big"><em>Rentable.</em></p>
@@ -266,6 +406,12 @@ p.l b{color:var(--ink);font-weight:700}
     <dl class="facts" id="facts"></dl>
     <div class="prompt" id="prompt"><button class="btn cp" id="copy" type="button">Copiar</button><div id="ptxt"></div></div>
   </div>
+</section>
+
+<section class="s mac-s">
+  <div class="k">El prompt, listo</div>
+  <h2 class="h2s">Del voto a la herramienta</h2>
+  <div class="mac" data-mac="build" data-frag></div>
 </section>
 
 <section class="s ink">
@@ -386,10 +532,92 @@ function render(){
 }
 render();
 
+// ===== Ventanas simuladas (demos dentro del deck) =====
+const ICO={claude:['C','#d97757'],gpt:['G','#10a37f'],lov:['L','#e8467c'],arena:['A','#141414'],aa:['A','#3b5bdb'],n8n:['n','#ea4b71']};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mark=(c1='#1f7a3a',c2='#ffb000',c3='#7cc36a')=>`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" style="fill:${c1}"/><ellipse cx="50" cy="58" rx="22" ry="27" transform="rotate(-28 50 58)" style="fill:${c2}"/><ellipse cx="42" cy="50" rx="6" ry="10" transform="rotate(-28 42 50)" style="fill:#fff;opacity:.35"/><path d="M57 33 C64 18 80 16 86 19 C80 31 68 36 57 33Z" style="fill:${c3}"/><path d="M55 34 L52 26" style="stroke:${c3};stroke-width:4;stroke-linecap:round"/></svg>`;
+const logo=(k)=>{
+ if(k==='main')return `<div class="lg v" style="background:#fff7e6">${mark()}<div class="wm">Fruver<small>del Centro</small></div></div>`;
+ if(k==='hz')return `<div class="lg" style="background:#1f7a3a;color:#fff7e6">${mark('#fff7e6','#ffb000','#1f7a3a')}<div class="wm">Fruver<small>del Centro</small></div></div>`;
+ if(k==='ic')return `<div class="lg" style="background:#ffb000">${mark()}</div>`;
+ return `<div class="lg" style="background:#fff;color:#141414">${mark('#141414','#fff','#fff')}<div class="wm">Fruver<small>del Centro</small></div></div>`;
+};
+const LOCO=`<div class="loco"><svg viewBox="0 0 220 150" role="img" aria-label="Logo genérico de una manzana sonriente"><defs><radialGradient id="lgA" cx=".35" cy=".3"><stop offset="0" stop-color="#ff8a8a"/><stop offset="1" stop-color="#c40d0d"/></radialGradient><linearGradient id="lgT"><stop offset="0" stop-color="#ff3d00"/><stop offset=".5" stop-color="#ffd000"/><stop offset="1" stop-color="#00b84a"/></linearGradient></defs><ellipse cx="110" cy="92" rx="60" ry="8" fill="#000" opacity=".12"/><path d="M110 30 C80 14 52 34 56 62 C60 88 86 96 110 90 C134 96 160 88 164 62 C168 34 140 14 110 30Z" fill="url(#lgA)"/><path d="M110 30 C112 18 118 10 126 8" stroke="#6b3d12" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M118 20 C132 4 152 8 156 14 C146 26 130 28 118 20Z" fill="#2fbf3a"/><circle cx="94" cy="54" r="6" fill="#fff"/><circle cx="126" cy="54" r="6" fill="#fff"/><circle cx="95" cy="55" r="3" fill="#222"/><circle cx="127" cy="55" r="3" fill="#222"/><path d="M96 70 Q110 82 124 70" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><text x="110" y="128" text-anchor="middle" font-family="'Comic Sans MS',cursive" font-size="30" font-weight="700" fill="url(#lgT)" stroke="#333" stroke-width=".8">FRUVER</text><text x="110" y="145" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="11" fill="#666">fresh &amp; natural</text></svg></div>`;
+const SW=[['#1f7a3a','#fff','Verde mata','Marca y fondos'],['#ffb000','#1a2a1f','Mango','Ofertas y botones'],['#fff7e6','#1a2a1f','Crema','Fondos claros'],['#1a2a1f','#fff','Tinta','Textos'],['#e2482b','#fff','Tomate','Urgente, poco']];
+const APPS2=()=>`<div class="aps">
+<div class="ap ig"><div class="lg">${mark('#fff7e6','#ffb000','#1f7a3a')}<div class="wm">Fruver del Centro</div></div><b>Mango de azúcar</b><span>Hoy a $2.500 la unidad</span><i>Pide por WhatsApp</i></div>
+<div class="ap bag"><div>${mark()}<span class="wm">Fruver</span></div><em>Bolsa kraft</em></div>
+<div class="ap sign"><div>${logo('hz')}</div><span></span><em>Letrero</em></div>
+<div class="ap apr"><div>${mark('#1f7a3a','#ffb000','#fff7e6')}</div><em>Delantal</em></div></div>`;
+const LB=[
+ {t:'Imágenes',u:'arena.ai/leaderboard/text-to-image',w:'GPT Image 2.5',by:'OpenAI · se usa en ChatGPT',sc:'1430',use:'Logos, fotos de producto y piezas gráficas.',rest:[['#5','MAI-Image-2.7 (Microsoft)','1378']],n:'Claude no genera imágenes: piensa la marca y escribe el prompt.'},
+ {t:'Apps web',u:'arena.ai/leaderboard/webdev',w:'Claude Fable 5.2 y Opus 5.5',by:'Anthropic · empate en el primer lugar',sc:'1818',use:'Páginas, apps y prototipos que funcionan.',rest:[['#3','Claude Sonnet 5.5','1772'],['#4','GPT-6.2 Astra (OpenAI)','1771']],n:'Los tres primeros puestos son de Claude.'},
+ {t:'Agentes',u:'arena.ai/leaderboard/agents',w:'Claude Fable 5.2',by:'Anthropic',sc:'1448',use:'Automatizar tareas de varios pasos.',rest:[['#2','Claude Opus 5.5','1342']],n:'Es lo que mueve los flujos de n8n o Make con IA.'},
+ {t:'Texto',u:'arena.ai/leaderboard/text',w:'Gemini 4 Carbon',by:'Google',sc:'~1530',use:'Conversar, redactar y lluvia de ideas.',rest:[['#5','Claude Opus 5.5','1507']],n:'Las fuentes no coinciden en el puntaje exacto: entre 1527 y 1539.'},
+ {t:'Video',u:'arena.ai/leaderboard/text-to-video',w:'Gemini Omni 1.2 Flash',by:'Google',sc:'1541',use:'Videos cortos para redes.',rest:[['#2','27 puntos por debajo','1514'],['#4','Kling 4.0','']],n:'Varias fuentes reportan que Sora cerró en abril de 2026: por verificar.'},
+ {t:'Inteligencia',u:'artificialanalysis.ai',i:'aa',w:'Claude Fable 5.2',by:'Anthropic · pruebas automáticas',sc:'65',use:'Razonar y analizar problemas difíciles.',rest:[['#2','GPT-6.2 Astra (OpenAI)','62'],['#3','Gemini 4 Neon (Google)','61–62']],n:'Escala distinta a Arena: no se comparan entre sí.'}
+];
+const lbBody=l=>`<div class="lb"><div class="win"><span class="rk">#1 · ${esc(l.t)}</span><h4>${esc(l.w)}</h4><p>${esc(l.by)}</p><div class="sc">${esc(l.sc)}</div><p>Úsalo para: ${esc(l.use)}</p></div><div class="rest">${l.rest.map(r=>`<div><span>${esc(r[0])}</span><span>${esc(r[1])}</span><span>${esc(r[2])}</span></div>`).join('')}<p>${esc(l.n)}</p></div></div>`;
+const mdHtml=t=>{let h='',ul=false;for(const ln of t.split('\n')){const li=ln.startsWith('- ');if(ul&&!li){h+='</ul>';ul=false}if(ln.startsWith('## '))h+=`<h5>${esc(ln.slice(3))}</h5>`;else if(ln.startsWith('# '))h+=`<h4>${esc(ln.slice(2))}</h4>`;else if(li){if(!ul){h+='<ul>';ul=true}h+=`<li>${esc(ln.slice(2))}</li>`}else if(ln.trim())h+=`<p>${esc(ln)}</p>`}return h+(ul?'</ul>':'')};
+const WAYK=[
+ {i:'claude',u:'claude.ai/new',ask:'Diséñame el sistema completo sin escribir código, para montarlo hoy en 30 minutos:\n\n1. Los campos exactos del formulario en Tally, con tipo de campo y si es obligatorio.\n2. Las columnas de la hoja de Google Sheets donde caen las respuestas, con una fórmula útil para el dueño.\n3. Los mensajes automáticos de WhatsApp Business: bienvenida, respuesta rápida y ausencia.\n4. El paso a paso para conectar Tally con Google Sheets.',out:['Formulario de Tally con los campos del pedido','Hoja de Google Sheets que se llena sola','Mensajes rápidos de WhatsApp Business','Montado en 30 minutos, sin código']},
+ {i:'lov',u:'lovable.dev',ask:'Construye una app web para celular que cumpla solo el objetivo.\n\n- Máximo 3 pantallas.\n- Guarda los datos en Supabase con las tablas mínimas.\n- Llénala con datos reales del negocio, no "Producto 1".\n- Botones grandes, textos en español con el tono del contexto.\n\nNO hagas: login de clientes, pagos en línea, blog ni panel de estadísticas.',out:['App de máximo 3 pantallas','Datos guardados en Supabase','Datos reales, lista para probar como cliente','Nada fuera del objetivo']},
+ {i:'claude',u:'claude.ai/new',ask:'Diseña el flujo de automatización en n8n que cumpla el objetivo:\n\n1. El disparador: qué evento lo inicia.\n2. Cada nodo en orden: qué hace y qué datos pasa al siguiente.\n3. Dónde entra la IA y el prompt exacto, con las reglas del negocio.\n4. Qué pasa si algo falla.\n\nDespués escribe el prompt del asistente que responde a los clientes.',out:['Flujo de n8n nodo por nodo','El prompt del asistente con las reglas','Plan para cuando algo falla','Listo para montar en n8n o Make']}
+];
+function ctxMd(){const e=st.ex!=null?EX[st.ex]:null,ob=objs(),o=ob&&st.obj!=null?ob[st.obj]:null,w=st.way!=null?WAY[st.way]:null;if(!e||!o||!w)return null;return `# ${e.t}\n\n## Negocio\n${e.d} Ubicación: ${e.pl}.\n\n## Objetivo único\n${o.t}. ${o.d}\n\n## Cómo lo construimos\n${w.t}: ${w.x}.\n\n## Reglas\n- Tono cercano y costeño, en español de Colombia.\n- Una sola cosa bien hecha: nada fuera del objetivo.\n- Datos reales del negocio, no de ejemplo.\n- Que funcione desde el celular.`}
+const NOVOTE=[{t:'Esperando votos',i:'claude',u:'claude.ai/new',r:()=>'<div class="pl-out"><h4>Primero voten</h4><p>Completen los hitos 1, 2 y 3 y aquí aparecen el contexto y el encargo, listos para copiar.</p></div>'}];
+const MACS={
+ lb:{f:'Datos consultados el 9 de diciembre de 2026 en Arena y Artificial Analysis. Confirmar el día de la charla.',tabs:()=>LB.map(l=>({t:l.t,i:l.i||'arena',u:l.u,r:()=>lbBody(l)}))},
+ logoLoco:{f:'Simulación del resultado típico.',tabs:()=>[{t:'ChatGPT',i:'gpt',u:'chatgpt.com',p:'Hazme un logo para un fruver.',r:()=>LOCO+'<p class="cap">Sale algo. ¿Pero de qué fruver? Podría ser de cualquiera en el mundo.</p><div class="miss"><span>Sin colores definidos</span><span>Sin versiones</span><span>Sin reglas de uso</span><span>No dice nada del barrio</span></div>'}]},
+ logoBien:{f:'Simulación del resultado esperado. Los prompts completos se copian con el botón.',tabs:()=>[
+  {t:'1 · Brief',i:'claude',u:'claude.ai/new',p:'Actúa como director de marca. Antes de proponer nada, hazme máximo 5 preguntas.\n\nMi negocio: Fruver del Centro, un local de frutas y verduras en el Centro de Barranquilla.\nClientes: vecinos del barrio y gente de paso. Muchos piden por WhatsApp.\nDiferencial: fruta fresca del día y trato cercano, costeño.\nCompetencia: supermercados de cadena y vendedores ambulantes.\n\nCuando te responda, escribe un brief en markdown con: propósito, público, personalidad en 3 adjetivos, tono de voz con 3 frases de ejemplo y lo que NO somos.',r:()=>`<div class="pl-out"><h4>Fruver del Centro · Brief</h4><h5>Propósito</h5><p>Que el barrio coma fruta fresca del día sin salir de la casa.</p><h5>Público</h5><p>Vecinos del Centro y gente de paso que pide por WhatsApp.</p><h5>Personalidad</h5><p>Fresco, cercano, rendidor.</p><h5>Tono</h5><ul><li>"¡Buenas, vecino! Llegó el mango."</li><li>"Hoy su plata rinde más."</li><li>"Se lo llevamos a la casa."</li></ul><h5>No somos</h5><p>Un supermercado frío ni un vendedor de afán.</p></div><p class="cap">Antes, Claude preguntó horario, zona de domicilio, precios, redes y qué los hace distintos.</p>`},
+  {t:'2 · Sistema',i:'claude',u:'claude.ai/new',p:'Con ese brief, define un sistema de identidad visual en markdown:\n\n- Paleta de 4 a 5 colores con código hex y para qué se usa cada uno.\n- 2 tipografías de Google Fonts (títulos y texto) y por qué.\n- Concepto del logo: la idea, el símbolo y qué debe comunicar.\n- Versiones: principal, horizontal, ícono para redes y una sola tinta.\n- Reglas: tamaño mínimo, fondos permitidos y 3 cosas que no se hacen.\n\nAl final escribe un prompt en inglés, listo para un generador de imágenes, que dibuje el logo siguiendo exactamente este sistema.',r:()=>`<div class="sws">${SW.map(s=>`<div style="background:${s[0]};color:${s[1]};${s[0]==='#fff7e6'?'border:1px solid #e3d9c6':''}">${s[2]}<br>${s[0]}<br><span style="font-weight:500">${s[3]}</span></div>`).join('')}</div><div class="sys"><div><h5>Tipografías</h5><p class="wm" style="font-size:2em;color:#1f7a3a">Baloo 2 · títulos</p><p>Plus Jakarta Sans · textos</p></div><div><h5>Reglas</h5><ul><li>Logo de mínimo 24 px</li><li>Solo sobre verde, crema o blanco</li><li>Sin degradados, sin sombras, sin caritas</li></ul></div></div><p class="cap">Concepto: un mango maduro dentro del círculo verde. Fresco, del día y del barrio.</p>`},
+  {t:'3 · Logo',i:'gpt',u:'chatgpt.com',p:'(Prompt en inglés que escribió Claude en el paso 2)\n\nGenerate 3 variations. Flat vector style, plain white background, no mockup, no extra text. The name "Fruver del Centro" must be spelled exactly and be legible at small sizes. Use only the hex colors from the system.',r:()=>`<div class="lvs"><figure>${logo('main')}<figcaption>Principal</figcaption></figure><figure>${logo('hz')}<figcaption>Horizontal</figcaption></figure><figure>${logo('ic')}<figcaption>Ícono para redes</figcaption></figure><figure>${logo('one')}<figcaption>Una sola tinta</figcaption></figure></div>`},
+  {t:'4 · Aplicaciones',i:'gpt',u:'chatgpt.com',p:'Con el logo elegido y el mismo sistema (colores hex y tipografías exactos), crea:\n\n1. Un post cuadrado de Instagram con la oferta "Mango de azúcar, hoy a $2.500".\n2. Una bolsa de papel kraft con el logo.\n3. El letrero de la fachada del local.\n4. El delantal del vendedor.\n\nQue las cuatro piezas se vean de la misma marca.',r:()=>APPS2()}
+ ]},
+ app:{f:'Simulación del resultado típico de cada prompt en Lovable o v0.',tabs:()=>[
+  {t:'A la loca',i:'lov',u:'lovable.dev',p:'Hazme una app para un fruver.',r:()=>`<div class="web"><nav><b>FreshMart</b><span>Tienda</span><span>Blog</span><span>Iniciar sesión</span><span>Carrito (0)</span></nav><div class="hero"><h4>Bienvenido a nuestra tienda</h4><p>Los mejores productos al mejor precio</p><i>Comprar ahora</i></div><div class="gr"><div>Producto 1<br>$0.00</div><div>Producto 2<br>$0.00</div><div>Producto 3<br>$0.00</div><div>Producto 4<br>$0.00</div></div><footer>Pasarela de pagos · Newsletter · Términos</footer></div><div class="miss"><span>Login que nadie pidió</span><span>Productos de mentira</span><span>Pagos sin configurar</span><span>No dice dónde ni para quién</span></div>`},
+  {t:'Con bases',i:'lov',u:'lovable.dev',p:'Construye una app web sencilla para "Fruver del Centro", un local de frutas y verduras en el Centro de Barranquilla.\n\nObjetivo único: recibir pedidos a domicilio sin perder ninguno.\n\nPantallas (solo estas):\n1. Catálogo: productos con foto, precio y botón "Agregar".\n2. Pedido: resumen, nombre, teléfono y dirección. Botón "Enviar por WhatsApp" con el pedido ya escrito.\n3. Panel del dueño: pedidos del día con estado (nuevo, en camino, entregado).\n\nDatos reales: mango de azúcar $2.500 c/u, aguacate $4.000, tomate $3.200 la libra, cebolla cabezona $2.800 la libra, banano $600 c/u.\n\nEstilo: verde #1f7a3a, amarillo #ffb000, fondo crema #fff7e6. Pensado para celular.\n\nNO hagas: login de clientes, pagos en línea, blog ni varias sedes.',r:()=>`<div class="phone"><header><div class="wm">Fruver del Centro</div><small>Domicilios en el Centro · hoy</small></header><ul><li><span>Mango de azúcar</span><small>$2.500 c/u</small><i class="n">2</i></li><li><span>Aguacate</span><small>$4.000 c/u</small><i class="n">1</i></li><li><span>Tomate</span><small>$3.200 lb</small><i>+</i></li><li><span>Cebolla cabezona</span><small>$2.800 lb</small><i>+</i></li><li><span>Banano</span><small>$600 c/u</small><i>+</i></li></ul><footer>Enviar pedido por WhatsApp · $9.000</footer></div><div class="miss good"><span>3 pantallas</span><span>Productos reales</span><span>Pedido directo a WhatsApp</span><span>Sin login ni pagos</span></div>`}
+ ]},
+ build:{f:'Copien el contexto primero y después el encargo. Plan B: la versión del Fruver ya construida.',tabs:()=>{const c=ctxMd();if(!c)return NOVOTE;const w=WAYK[st.way],tool=WAY[st.way].x;return[
+  {t:'contexto.md',i:'claude',u:'claude.ai/new',p:c,r:()=>`<div class="pl-out">${mdHtml(c)}</div>`},
+  {t:'El encargo',i:w.i,u:w.u,p:'Este es el contexto de mi negocio:\n\n'+c+'\n\n'+w.ask,r:()=>`<div class="pl-out"><h4>Lo que debe salir</h4><p>Con ${esc(tool)}:</p><ul>${w.out.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><p class="cap">Si no está en el objetivo, no se construye.</p>`}]}}
+};
+function macInit(m){
+ const k=m.dataset.mac;
+ m.innerHTML=`<div class="mt"><div class="dots"><i></i><i></i><i></i></div><div class="tbs"></div></div><div class="ub"><span></span></div><div class="mb"></div><div class="mf">${esc(MACS[k].f)}</div>`;
+ m._i=0;
+ m.querySelector('.tbs').addEventListener('click',e=>{const b=e.target.closest('.tb');if(b)setTab(m,+b.dataset.i)});
+ m.addEventListener('click',async e=>{const b=e.target.closest('.cp');if(!b)return;const tb=m._tabs[m._i];try{await navigator.clipboard.writeText(tb.p);b.textContent='Copiado'}catch(er){b.textContent='No se pudo'}setTimeout(()=>b.textContent='Copiar',1600)});
+}
+function finish(m){if(!m._tm)return;clearInterval(m._tm);m._tm=null;const q=m.querySelector('.pq');if(q){q.classList.remove('typing');q.querySelector('.tx').textContent=m._tabs[m._i].p;q.scrollTop=0}const r=m.querySelector('.res');if(r)r.classList.remove('wait')}
+function setTab(m,n){
+ if(m._tm){clearInterval(m._tm);m._tm=null}
+ const tabs=m._tabs=MACS[m.dataset.mac].tabs();
+ m._i=n=Math.max(0,Math.min(tabs.length-1,n));
+ const tb=tabs[n];
+ m.querySelector('.tbs').innerHTML=tabs.map((t,i)=>{const c=ICO[t.i];return `<button class="tb${i===n?' on':''}" type="button" data-i="${i}"><b style="background:${c[1]}">${c[0]}</b>${esc(t.t)}</button>`}).join('');
+ m.querySelector('.ub span').textContent=tb.u;
+ const mb=m.querySelector('.mb');
+ mb.classList.toggle('full',!tb.p);
+ mb.innerHTML=(tb.p?`<div class="pq"><small>Tú</small><button class="btn cp" type="button">Copiar</button><span class="tx"></span></div>`:'')+`<div class="res">${tb.r()}</div>`;
+ mb.scrollTop=0;
+ if(!tb.p)return;
+ const q=mb.querySelector('.pq'),tx=q.querySelector('.tx'),r=mb.querySelector('.res');
+ if(RM){tx.textContent=tb.p;return}
+ r.classList.add('wait');q.classList.add('typing');
+ let p=0;const step=Math.max(2,Math.ceil(tb.p.length/80));
+ m._tm=setInterval(()=>{p+=step;tx.textContent=tb.p.slice(0,p);q.scrollTop=q.scrollHeight;if(p>=tb.p.length)finish(m)},18);
+}
+document.querySelectorAll('.mac').forEach(macInit);
+$('pick6').innerHTML=[['Imágenes y logos','ChatGPT','GPT Image 2.5, #1 en Arena'],['Apps y páginas web','Claude','Fable 5.2 y Opus 5.5, #1 en WebDev'],['Agentes y automatización','Claude','Fable 5.2, #1 en agentes'],['Escribir y conversar','Gemini','Gemini 4 Carbon, #1 en texto'],['Video','Gemini','Omni 1.2 Flash, #1 en video'],['Razonar y analizar','Claude','Fable 5.2, 65 en Artificial Analysis']].map(x=>`<div><small>${x[0]}</small><b>${x[1]}</b><span>${x[2]}</span></div>`).join('');
+$('vsA').innerHTML='<h3>A la loca: <span>1 prompt, 1 dibujo</span></h3>'+LOCO;
+$('vsB').innerHTML='<h3>Con bases: <span>4 prompts, 1 marca</span></h3><div class="vsb"><div class="sws">'+SW.map(s=>`<div style="background:${s[0]};color:${s[1]};min-height:6vmin;${s[0]==='#fff7e6'?'border:1px solid #e3d9c6':''}">${s[0]}</div>`).join('')+'</div>'+logo('main')+logo('hz')+logo('one')+'</div><div style="margin-top:1.2vmin">'+APPS2().replace('class="aps"','class="aps four"')+'</div>';
+
 const S=[...document.querySelectorAll('.s')];
 let cur=0;
 try{const h=+(location.hash.match(/^#s(\d+)$/)||[])[1];if(h>=1&&h<=S.length)cur=h-1}catch(e){}
-function go(n){cur=Math.max(0,Math.min(S.length-1,n));S.forEach((s,i)=>s.classList.toggle('on',i===cur));$('ct').textContent=`${cur+1} / ${S.length}`;$('prog').style.width=((cur+1)/S.length*100)+'%';try{history.replaceState(null,'','#s'+(cur+1))}catch(e){}}
+function go(n){const back=n<cur;cur=Math.max(0,Math.min(S.length-1,n));const mc=S[cur].querySelector('.mac');if(mc)setTab(mc,back&&mc.dataset.frag!=null?99:0);S.forEach((s,i)=>s.classList.toggle('on',i===cur));$('ct').textContent=`${cur+1} / ${S.length}`;$('prog').style.width=((cur+1)/S.length*100)+'%';try{history.replaceState(null,'','#s'+(cur+1))}catch(e){}}
 go(cur);
 
 function pick(key,i){
@@ -401,7 +629,8 @@ function pick(key,i){
 }
 document.querySelectorAll('[data-vote]').forEach(s=>s.addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)pick(s.dataset.vote,+b.dataset.i)}));
 
-$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
+function step(d){const m=S[cur].querySelector('.mac[data-frag]');if(m){if(d>0&&m._tm){finish(m);return}const n=m._i+d;if(n>=0&&n<m._tabs.length){setTab(m,n);return}}else{const q=S[cur].querySelector('.mac');if(q&&d>0&&q._tm){finish(q);return}}go(cur+d)}
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
 $('reset').onclick=()=>{st={ex:null,obj:null,way:null};save();render()};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('ptxt').textContent);$('copy').textContent='Copiado'}catch(e){$('copy').textContent='No se pudo copiar'}setTimeout(()=>$('copy').textContent='Copiar',1600)};
 async function fs(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){$('fs').textContent='No disponible aquí'}}
@@ -411,8 +640,8 @@ document.addEventListener('fullscreenchange',()=>{$('fs').textContent=document.f
 document.addEventListener('keydown',e=>{
  if(e.metaKey||e.ctrlKey||e.altKey)return;
  const k=e.key;
- if(['ArrowRight','PageDown',' '].includes(k)){e.preventDefault();go(cur+1)}
- else if(['ArrowLeft','PageUp'].includes(k)){e.preventDefault();go(cur-1)}
+ if(['ArrowRight','PageDown',' '].includes(k)){e.preventDefault();step(1)}
+ else if(['ArrowLeft','PageUp'].includes(k)){e.preventDefault();step(-1)}
  else if(k==='Home')go(0);else if(k==='End')go(S.length-1);
  else if(k==='f'||k==='F')fs();
  else{const v=S[cur].dataset.vote;if(v&&/^[0-3]$/.test(k))k==='0'?(st[v]=null,v==='ex'&&(st.obj=null),save(),render()):pick(v,+k-1)}
