@@ -223,6 +223,86 @@ p.l b{color:var(--ink);font-weight:700}
 .pl-out h4{margin:0 0 .6vmin;font-size:1.4em}.pl-out h5{margin:1.2vmin 0 .4vmin;color:var(--or);font-size:1em}.pl-out p{margin:0}.pl-out ul{margin:0;padding-left:1.2em}
 @media(max-width:760px){.mb,.lb,.vs,.p6,.sys{grid-template-columns:minmax(0,1fr)}.mac{min-height:70vh}.sws{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.res{transition:none}}
+/* Imágenes de ChatGPT con respaldo dibujado */
+.pic{position:relative;min-width:0}
+.pic>img{display:block;width:100%;height:100%;object-fit:cover;border-radius:1.2vmin}
+.pic>.fb{display:none;height:100%}
+.pic.nf>img{display:none}.pic.nf>.fb{display:block}
+.lvs .pic>img{height:16vmin;object-fit:contain;background:#fff}
+.aps>.pic{aspect-ratio:16/9}.aps.four>.pic{aspect-ratio:4/5}
+.aps .pic .ap{aspect-ratio:auto;height:100%}
+.loco-slot .pic>img{max-height:46vmin;object-fit:contain;background:#fff}
+.miss-ph{height:100%;min-height:20vmin;border:2px dashed var(--line);border-radius:1.4vmin;display:grid;place-content:center;text-align:center;gap:.6vmin;color:var(--mute);font-size:clamp(12px,1.8vmin,19px)}
+.miss-ph code{font-size:.9em;color:var(--or)}
+.ph3{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr) minmax(0,1.2fr);gap:2vmin;flex:1;min-height:0}
+.ph3 figure{margin:0;display:flex;flex-direction:column;gap:1vmin;min-height:0}
+.ph3 .pic{flex:1;min-height:30vmin}
+.ph3 figcaption{font-size:clamp(13px,2.1vmin,23px);color:var(--mute);line-height:1.3}
+.ph3 figcaption b{display:block;color:var(--or)}
+/* La app de lotes */
+.mac.static .mb{display:block;padding:0}
+.la{background:#fff7e6;color:#1a2a1f;min-height:100%;font-size:clamp(12px,1.75vmin,18px)}
+.lh{display:flex;justify-content:space-between;align-items:center;gap:2vmin;background:#1f7a3a;color:#fff7e6;padding:1.2vmin 2.4vmin}
+.lh .wm{font-size:clamp(18px,3vmin,32px)}.lh small{opacity:.85;text-transform:none}
+.mode{border-radius:99px;padding:.5vmin 1.6vmin;font-weight:700;background:rgba(255,255,255,.16);white-space:nowrap}
+.mode.supabase{background:#3ecf8e;color:#0d2b1c}
+.aerr{margin:0;padding:1vmin 2.4vmin;background:#fde2dc;color:#9b2a12;font-weight:700}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4vmin;padding:1.6vmin 2.4vmin 0}
+.kpi div{border-radius:1.2vmin;padding:.6vmin 1.4vmin;background:#fff;border-left:.8vmin solid;display:flex;align-items:baseline;gap:1vmin}
+.kpi b{font-size:clamp(18px,3vmin,34px);line-height:1.1}
+.kpi .r{border-color:#e2482b}.kpi .a{border-color:#ffb000}.kpi .v{border-color:#1f7a3a}
+.lc{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:2vmin;padding:1.6vmin 2.4vmin 2.4vmin}
+.ll{display:grid;gap:.8vmin;align-content:start}
+.lt{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:1.4vmin;align-items:center;background:#fff;border-radius:1.2vmin;padding:1vmin 1.4vmin;border-left:.8vmin solid #1f7a3a}
+.lt.r{border-color:#e2482b}.lt.a{border-color:#ffb000}
+.ln b{font-size:1.1em}.ln small{color:#6b5f4b}.ln span{display:block;color:#6b5f4b;font-size:.9em}
+.lq{font-weight:800;white-space:nowrap}.lt.r .lq{color:#c63d0b}.lt.a .lq{color:#9a6a00}.lt.v .lq{color:#1f7a3a}
+.lac{display:flex;gap:.6vmin}
+.lac button,.bt,.bt2{all:unset;cursor:pointer;box-sizing:border-box;min-height:34px;padding:.6vmin 1.6vmin;border-radius:99px;font-weight:700;background:#1f7a3a;color:#fff7e6;text-align:center}
+.lac button+button,.bt2{background:#eadfc9;color:#1a2a1f}
+.lac button:focus-visible,.bt:focus-visible,.bt2:focus-visible{outline:3px solid #ffb000;outline-offset:2px}
+.lr h5,.msg h5,#nf h5{margin:0 0 1vmin;font-size:1.05em}
+.map{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.6vmin;margin-bottom:1.4vmin}
+.map .cell{background:#fff;border:2px dashed #e3d9c6;border-radius:1vmin;padding:.6vmin .8vmin;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.map .cell b{display:block}.map .cell span{font-size:.85em;color:#6b5f4b}
+.map .cell.r{background:#e2482b;border:0;color:#fff}.map .cell.a{background:#ffb000;border:0}.map .cell.v{background:#1f7a3a;border:0;color:#fff7e6}
+.map .cell.r span,.map .cell.v span{color:inherit;opacity:.9}
+#nf{background:#fff;border-radius:1.2vmin;padding:1.4vmin}
+#nf label{display:grid;gap:.4vmin;font-weight:700;margin-bottom:1vmin}
+#nf select,#nf input{font:inherit;font-size:16px;padding:.6vmin 1vmin;min-height:36px;border-radius:.8vmin;border:1px solid #d9ccb2;background:#fff7e6;color:#1a2a1f}
+.f2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.8fr) minmax(0,.8fr);gap:1vmin}
+.fr{display:flex;align-items:center;justify-content:space-between;gap:1vmin}.fr .vh{margin:0}
+.vh{margin:0 0 1.2vmin;color:#6b5f4b}
+.msg{background:#fff;border-radius:1.2vmin;padding:1.4vmin}
+.wa{margin:0 0 1.2vmin;background:#dcf8c6;border-radius:1.2vmin;padding:1.2vmin 1.4vmin;line-height:1.4}
+.mbt{display:flex;gap:.8vmin}
+/* Supabase */
+.sbt{border:1px solid var(--line);border-radius:1.2vmin;overflow:hidden}
+.sbh{display:flex;gap:1.6vmin;align-items:baseline;padding:1.2vmin 1.6vmin;background:light-dark(#f3f3f3,#1c1c1c);border-bottom:1px solid var(--line);font-size:clamp(12px,1.8vmin,19px)}
+.sbh b{color:#3ecf8e}.sbh span{color:var(--mute)}
+.t2{border-collapse:collapse;width:100%;font-size:clamp(11px,1.6vmin,17px);font-family:ui-monospace,Menlo,monospace}
+.t2 th{text-align:left;font-weight:600;color:var(--mute);padding:.8vmin 1.2vmin;border-bottom:1px solid var(--line);white-space:nowrap}
+.t2 td{padding:.7vmin 1.2vmin;border-bottom:1px solid var(--line);white-space:nowrap}
+.code{margin:0;border-radius:1.4vmin;padding:2vmin 2.4vmin;background:#141414;color:#f4f1ee;font:clamp(12px,1.8vmin,19px)/1.5 ui-monospace,Menlo,monospace;white-space:pre;overflow:auto}
+.conn{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:2.4vmin;align-items:start}
+.conn ul{margin:0;padding-left:1.2em;display:grid;gap:1vmin;font-size:clamp(13px,2.1vmin,23px)}
+/* Automatización */
+.flow{display:grid;grid-template-columns:minmax(0,1fr) 3vmin minmax(0,1fr) 3vmin minmax(0,1.2fr) 3vmin minmax(0,1fr);align-items:stretch}
+.flow>i{align-self:center;height:.6vmin;min-height:3px;background:var(--or)}
+.stn{border:2px solid var(--line);border-radius:1.6vmin;padding:1.6vmin;display:flex;flex-direction:column;gap:.6vmin}
+.stn small{font-size:clamp(11px,1.5vmin,16px);font-weight:700;color:var(--or)}
+.stn b{font-size:clamp(15px,2.6vmin,30px);line-height:1.1}
+.stn span{color:var(--mute);font-size:clamp(12px,1.8vmin,19px);line-height:1.3}
+.stn.hot{background:var(--or);border-color:var(--or);color:#fff}.stn.hot small,.stn.hot span{color:#fff}
+.sendrow{display:flex;align-items:center;gap:2vmin;margin-top:2.4vmin;font-size:clamp(13px,2vmin,22px);color:var(--mute)}
+.sendrow .bt{background:var(--or);color:#fff;padding:1vmin 2.4vmin;white-space:nowrap}
+.mail{background:#fff;color:#202124;border-radius:1.2vmin;border:1px solid #dadce0;padding:2vmin 2.6vmin;font-size:clamp(13px,1.9vmin,20px)}
+.mh{border-bottom:1px solid #dadce0;padding-bottom:1.2vmin;margin-bottom:1.4vmin}
+.mh b{display:block;font-size:1.3em}.mh span{color:#5f6368;font-size:.9em}
+.mail h4{margin:0 0 1vmin;font-size:1.25em}
+.mail table{border-collapse:collapse;margin-bottom:1.2vmin}.mail td{padding:.6vmin 1.6vmin .6vmin 0;border-bottom:1px solid #eee}
+.mail p{margin:0}
+@media(max-width:760px){.ph3,.lc,.conn,.flow{grid-template-columns:minmax(0,1fr)}.flow>i{width:.6vmin;height:3vmin;justify-self:center}.lt{grid-template-columns:minmax(0,1fr) auto}.lac{grid-column:span 2}}
 </style>
 </head>
 <body>
@@ -352,12 +432,6 @@ p.l b{color:var(--ink);font-weight:700}
   <div class="vs"><div id="vsA"></div><div id="vsB"></div></div>
 </section>
 
-<section class="s mac-s">
-  <div class="k">Demo 2 · Una app</div>
-  <h2 class="h2s">"Hazme una app" contra un encargo claro</h2>
-  <div class="mac" data-mac="app" data-frag></div>
-</section>
-
 <section class="s">
   <div class="k">La palabra de hoy</div>
   <p class="big"><em>Rentable.</em></p>
@@ -381,44 +455,58 @@ p.l b{color:var(--ink);font-weight:700}
   <p class="l">Eso es innovar de verdad: no otro sistema más, sino <b>el detalle por el que alguien sí paga.</b></p>
 </section>
 
-<section class="s hot" data-vote="ex">
-  <div class="k">Hito 1 · Ustedes eligen</div>
-  <h2>¿Qué negocio vamos a ayudar hoy?</h2>
-  <div class="row" id="ex"></div>
-  <p class="hint">Teclas 1, 2, 3 para elegir · 0 para borrar</p>
+<section class="s hot">
+  <div class="k">El caso de hoy</div>
+  <h2>Fruver del Centro bota fruta cada semana</h2>
+  <p class="l">Un local de frutas y verduras en el Centro de Barranquilla. Llega mercancía nueva, se vende la de adelante y la de atrás se daña. Hoy lo resolvemos juntos.</p>
 </section>
 
-<section class="s hot" data-vote="obj">
-  <div class="k" id="objK">Hito 2 · El objetivo</div>
-  <h2>¿Cuál es la única cosa que debe hacer bien?</h2>
-  <div class="row" id="obj"></div>
-  <p class="hint" id="objH">Teclas 1, 2, 3 para elegir · 0 para borrar</p>
-</section>
-
-<section class="s hot" data-vote="way">
-  <div class="k">Hito 3 · Las herramientas</div>
-  <h2>¿Con qué lo construimos?</h2>
-  <div class="row" id="way"></div>
-  <p class="hint">Teclas 1, 2, 3 para elegir · 0 para borrar</p>
+<section class="s mac-s">
+  <div class="k">Así está la bodega</div>
+  <h2 class="h2s">Nadie sabe qué llegó primero</h2>
+  <div class="ph3">
+    <figure><div data-img="bodega-antes.png"></div><figcaption><b>Hoy</b>Todo junto. Lo que llegó primero queda atrás y se daña.</figcaption></figure>
+    <figure><div data-img="etiqueta-lote.png"></div><figcaption><b>El cambio</b>Cada canastilla con su lote, su fecha de llegada y su puesto.</figcaption></figure>
+    <figure><div data-img="bodega-despues.png"></div><figcaption><b>La meta</b>Lo que entra primero, sale primero.</figcaption></figure>
+  </div>
 </section>
 
 <section class="s">
-  <div class="k">Lo que decidimos juntos</div>
-  <div class="mvp">
-    <dl class="facts" id="facts"></dl>
-    <div class="prompt" id="prompt"><button class="btn cp" id="copy" type="button">Copiar</button><div id="ptxt"></div></div>
+  <div class="k">Lo único que debe hacer bien</div>
+  <h2 class="h2s">Decir cada mañana qué lote vence primero</h2>
+  <div class="duo">
+    <pre class="md" id="ctxF"></pre>
+    <div class="kit"><p><b>Lo que entra:</b> producto, cantidad, estante y fecha de llegada.</p><p><b>Lo que sale:</b> los lotes ordenados por días de frescura, el mapa de la bodega y un aviso antes de que se dañen.</p><p><b>Lo que no hacemos:</b> pedidos, pagos ni login. Una sola cosa, bien hecha.</p><p>Este archivo es el contexto que le damos a la IA.</p></div>
   </div>
 </section>
 
 <section class="s mac-s">
-  <div class="k">El prompt, listo</div>
-  <h2 class="h2s">Del voto a la herramienta</h2>
-  <div class="mac" data-mac="build" data-frag></div>
+  <div class="k">Demo 2 · La app</div>
+  <h2 class="h2s">"Hazme una app" contra un encargo claro</h2>
+  <div class="mac" data-mac="app" data-frag></div>
+</section>
+
+<section class="s mac-s">
+  <div class="k">Funcionando</div>
+  <h2 class="h2s">La app de lotes del Fruver, en vivo</h2>
+  <div class="mac static"><div class="mt"><div class="dots"><i></i><i></i><i></i></div><div class="tbs"><span class="tb on"><b style="background:#1f7a3a">F</b>Fruver · Lotes</span></div></div><div class="ub"><span id="lotesUrl">fruver-lotes · vista previa</span></div><div class="mb" id="lotes"></div><div class="mf">Prueben: toquen "Rematar" en el lote que vence primero o registren un lote nuevo.</div></div>
+</section>
+
+<section class="s mac-s">
+  <div class="k">Dónde viven los datos</div>
+  <h2 class="h2s">Supabase: la memoria del negocio</h2>
+  <div class="mac" data-mac="sb" data-frag></div>
+</section>
+
+<section class="s mac-s">
+  <div class="k">Automatización</div>
+  <h2 class="h2s">El dueño se entera antes de que se dañe</h2>
+  <div class="mac" data-mac="auto" data-frag></div>
 </section>
 
 <section class="s ink">
-  <div class="k">Ahora sí</div>
-  <h2>Lo construimos en vivo</h2>
+  <div class="k">Lo que hicimos hoy</div>
+  <h2>Del problema a una app que avisa sola</h2>
   <ul class="list" id="steps"></ul>
 </section>
 
@@ -428,10 +516,11 @@ p.l b{color:var(--ink);font-weight:700}
   <button class="btn" id="prev" type="button" aria-label="Anterior">←</button>
   <button class="btn" id="next" type="button" aria-label="Siguiente">→</button>
   <span class="ct" id="ct"></span>
-  <button class="btn" id="reset" type="button">Reiniciar votos</button>
+  <button class="btn" id="reset" type="button">Reiniciar demo</button>
   <button class="btn" id="fs" type="button">Pantalla completa</button>
 </nav>
 
+<script src="config.js"></script>
 <script>
 {
 const TOOLS=[
@@ -441,37 +530,10 @@ const TOOLS=[
  {t:'Automatizar',d:'Que una cosa dispare otra sin que nadie la haga a mano.',x:['n8n','Make','Zapier']},
  {t:'Captar y vender',d:'Formularios, catálogos, mensajes y piezas gráficas.',x:['WhatsApp Business','Tally','Canva']}
 ];
-const EX=[
- {id:'fruver',t:'Fruver del Centro',pl:'Centro de Barranquilla',d:'Local de frutas y verduras con clientes de paso y de barrio. Bota fruta cada semana y vende solo a quien pasa por el frente.'},
- {id:'barber',t:'Barbería de barrio',pl:'Olaya Herrera, Cartagena',d:'Tres sillas y clientes fijos. Las citas se pierden en el chat y entre semana hay horas muertas.'},
- {id:'dulce',t:'Postres por Instagram',pl:'Desde casa, Cartagena',d:'Tortas por encargo y pedidos por DM. Responde lo mismo 50 veces al día y no sabe qué postre deja más plata.'}
-];
-const OBJ={
- fruver:[
-  {t:'Pedidos a domicilio sin perder ninguno',d:'El cliente pide por WhatsApp y el pedido queda registrado, con dirección y total.'},
-  {t:'Saber cuánta frescura le queda a cada lote',d:'Cada lote con su fecha de llegada y los días que aguanta: qué vender primero y qué rematar antes de botarlo.'},
-  {t:'Que el cliente vuelva',d:'Una lista de difusión con la oferta del día para los vecinos.'}],
- barber:[
-  {t:'Que el cliente reserve solo',d:'Una agenda en línea con los horarios libres de cada barbero.'},
-  {t:'Recomendar el corte que está de moda',d:'Los cortes en tendencia y la lista de productos para mantener cada uno: cera, laca y demás.'},
-  {t:'Que nadie falte a su cita',d:'Recordatorio automático el día anterior, con opción de mover la hora.'}],
- dulce:[
-  {t:'Pedidos sin responder DM por DM',d:'Un catálogo con precios y un formulario de pedido.'},
-  {t:'Saber qué postre deja más ganancia',d:'Costos de ingredientes contra precio de venta, postre por postre.'},
-  {t:'Un chatbot que premia al cliente fiel',d:'Contesta precios y tiempos por WhatsApp e Instagram, y da un descuento cada cierta cantidad de pedidos.'}]
-};
-const WAY=[
- {t:'Sin código puro',pl:'Formulario + hoja de cálculo',d:'Lo más rápido y barato. Ideal para validar esta misma semana.',x:'Tally, Google Sheets y WhatsApp Business'},
- {t:'App generada con IA',pl:'Describes la app y la IA la arma',d:'Se ve como un producto real. Requiere afinar el prompt y revisar.',x:'Lovable o v0 con Supabase'},
- {t:'Automatización con IA',pl:'Flujos que trabajan solos',d:'El trabajo repetitivo pasa solo y un asistente responde por ti.',x:'n8n o Make con Claude'}
-];
-const STEPS=['Escribimos el contexto: el negocio, el problema, el objetivo','Armamos la primera versión con la herramienta elegida','Le metemos datos reales, no de ejemplo','La probamos como si fuéramos el cliente','Decidimos qué quitar: lo que no se ve en la demo no existe'];
+const STEPS=['Pusimos el contexto: el Fruver, su problema y una sola meta','La IA armó la app que dice qué lote vence primero','Guardamos los lotes en Supabase, no en una hoja suelta','Automatizamos el aviso: el correo llega solo cada mañana','Dejamos por fuera todo lo demás: lo que no se ve en la demo, no existe'];
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let st={ex:null,obj:null,way:null};
-try{st=Object.assign(st,JSON.parse(localStorage.getItem('econova-votos')||'{}'))}catch(e){}
-const save=()=>{try{localStorage.setItem('econova-votos',JSON.stringify(st))}catch(e){}};
 
 $('tools').innerHTML=TOOLS.map((t,i)=>`<button class="tool" data-i="${i}" type="button"><h3>${t.t}</h3><p>${t.d}</p><ul>${t.x.map(x=>`<li>${x}</li>`).join('')}</ul></button>`).join('');
 $('tools').addEventListener('click',e=>{const b=e.target.closest('.tool');if(!b)return;const was=b.classList.contains('sel');$('tools').querySelectorAll('.tool').forEach(x=>x.classList.remove('sel'));$('tools').classList.toggle('focus',!was);if(!was)b.classList.add('sel')});
@@ -515,27 +577,167 @@ const APPS=[['Google Drive','“Busca la factura del proveedor de la semana pasa
 $('apps').innerHTML=APPS.map((a,i)=>`<button class="app" type="button" data-i="${i}">${a[0]}</button>`).join('');
 $('apps').addEventListener('click',e=>{const b=e.target.closest('.app');if(!b)return;b.classList.toggle('on');const a=APPS[+b.dataset.i];$('mcpSay').innerHTML=b.classList.contains('on')?`<b>${esc(a[0])} conectado.</b> Ahora le puedes pedir: ${esc(a[1])}`:'Model Context Protocol es un estándar abierto. Como un USB-C: una sola forma de conectar la IA con tus apps para que lea tus datos y haga cosas por ti. <b>Toca una app para conectarla.</b>'});
 
-const card=(o,i,on)=>`<button class="opt${on?' sel':''}" data-i="${i}" type="button" aria-pressed="${on}"><span class="ok">Elegido</span><span class="n">${i+1}</span>${o.pl?`<span class="pl">${esc(o.pl)}</span>`:''}<h3>${esc(o.t)}</h3><p>${esc(o.d)}</p>${o.x?`<p><b>${esc(o.x)}</b></p>`:''}</button>`;
-const objs=()=>st.ex!=null?OBJ[EX[st.ex].id]:null;
 
-function render(){
- const box=(id,list,v)=>{$(id).innerHTML=list.map((o,i)=>card(o,i,v===i)).join('');$(id).classList.toggle('picked',v!=null)};
- box('ex',EX,st.ex);
- const ob=objs();
- if(ob){box('obj',ob,st.obj);$('objK').textContent='Hito 2 · El objetivo de '+EX[st.ex].t;$('objH').textContent='Teclas 1, 2, 3 para elegir · 0 para borrar'}
- else{$('obj').innerHTML='';$('obj').classList.remove('picked');$('objK').textContent='Hito 2 · El objetivo';$('objH').textContent='Primero elijan el negocio en el hito 1.'}
- box('way',WAY,st.way);
- const e=st.ex!=null?EX[st.ex]:null,o=ob&&st.obj!=null?ob[st.obj]:null,w=st.way!=null?WAY[st.way]:null;
- const f=[['Negocio',e&&`${e.t}, ${e.pl}`],['Lo único que debe hacer bien',o&&o.t],['Cómo lo construimos',w&&`${w.t}: ${w.x}`]];
- $('facts').innerHTML=f.map(([k,v])=>`<div><dt>${k}</dt><dd class="${v?'':'empty'}">${v?esc(v):'Sin elegir todavía'}</dd></div>`).join('');
- $('ptxt').innerHTML=e&&o&&w
-  ?`<b>Contexto:</b> Tengo un negocio: ${esc(e.t)} (${esc(e.pl)}). ${esc(e.d)}\n\n<b>Objetivo:</b> ${esc(o.t)}. ${esc(o.d)}\n\n<b>Restricciones:</b> Presupuesto casi cero, sin programadores, tiene que funcionar esta semana. Herramientas: ${esc(w.x)}.\n\n<b>Pídele:</b> Dame el plan paso a paso para el MVP más pequeño que cumpla solo este objetivo, y dime qué dejar por fuera.`
-  :'<b>El prompt se arma solo</b> cuando el público complete los tres hitos.\n\nFíjense: el objetivo es lo que convierte una pregunta genérica en una respuesta útil.';
+// ===== Imágenes de ChatGPT: carga img/archivo y, si falta, muestra la simulación =====
+const pic=(f,fb,alt='')=>`<div class="pic"><img src="img/${f}" alt="${esc(alt)}" onerror="this.parentNode.classList.add('nf')"><div class="fb">${fb}</div></div>`;
+const MISS=f=>`<div class="miss-ph"><b>Foto pendiente</b><code>img/${esc(f)}</code></div>`;
+const LOGOF={main:'logo-principal.png',hz:'logo-horizontal.png',ic:'logo-icono.png',one:'logo-una-tinta.png'};
+
+// ===== App de lotes del Fruver =====
+const CFG=window.FRUVER_CONFIG||{};
+const SUPA_JS='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';
+const PROD={'Mango de azúcar':[5,'unidades'],'Aguacate':[4,'unidades'],'Papaya':[4,'unidades'],'Banano':[5,'unidades'],'Fresa':[3,'canastillas'],'Tomate':[7,'libras'],'Cebolla cabezona':[21,'libras'],'Limón':[10,'libras']};
+const PUESTOS=['A1','A2','A3','B1','B2','B3','C1','C2','C3','Nevera'];
+const SEED=[['L-101','Mango de azúcar',60,'unidades',4,5,'A1'],['L-102','Fresa',8,'canastillas',2,3,'Nevera'],['L-103','Aguacate',40,'unidades',2,4,'A2'],['L-104','Papaya',12,'unidades',1,4,'B1'],['L-105','Tomate',30,'libras',1,7,'B2'],['L-106','Mango de azúcar',80,'unidades',0,5,'A3'],['L-107','Banano',50,'unidades',3,5,'C1'],['L-108','Cebolla cabezona',60,'libras',5,21,'C2'],['L-109','Papaya',10,'unidades',4,4,'B3']];
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parseD=s=>{const p=String(s).slice(0,10).split('-').map(Number);return new Date(p[0],p[1]-1,p[2])};
+const hoy0=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const addD=(s,n)=>{const d=parseD(s);d.setDate(d.getDate()+n);return ymd(d)};
+const quedan=l=>Math.round((parseD(l.vence)-hoy0())/864e5);
+const nivel=q=>q<=1?'r':q<=3?'a':'v';
+const cuando=q=>q<0?`venció hace ${-q} día${q===-1?'':'s'}`:q===0?'vence hoy':q===1?'vence mañana':`en ${q} días`;
+const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const fcorta=s=>{const d=parseD(s);return `${d.getDate()} ${MES[d.getMonth()]}`};
+const seed=()=>{const h=ymd(hoy0());return SEED.map((r,i)=>{const ll=addD(h,-r[4]);return{id:i+1,codigo:r[0],producto:r[1],cantidad:r[2],unidad:r[3],llegada:ll,vida_dias:r[5],vence:addD(ll,r[5]),ubicacion:r[6],estado:'en bodega'}})};
+const LSK='fruver-lotes';
+const lsSet=v=>{try{localStorage.setItem(LSK,JSON.stringify({dia:ymd(hoy0()),lotes:v}))}catch(e){}};
+const lsGet=()=>{try{const v=JSON.parse(localStorage.getItem(LSK));if(v&&v.dia===ymd(hoy0())&&Array.isArray(v.lotes))return v.lotes}catch(e){}const s=seed();lsSet(s);return s};
+let LOTES=[],sbc=null,MODE='demo',APPERR='',MSG=null,SENDST='';
+const loadScript=src=>new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>ko(new Error('sin conexión'));document.head.appendChild(s)});
+const DB={
+ async init(){if(!CFG.supabaseUrl||!CFG.supabaseKey)return;try{await loadScript(SUPA_JS);sbc=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseKey);MODE='supabase'}catch(e){APPERR='No se pudo cargar Supabase: uso los datos del navegador.'}},
+ async list(){if(MODE==='supabase'){const{data,error}=await sbc.from('lotes').select('*').eq('estado','en bodega').order('vence');if(error)throw error;return data}return lsGet().filter(l=>l.estado==='en bodega')},
+ async add(l){if(MODE==='supabase'){const{error}=await sbc.from('lotes').insert(l);if(error)throw error;return}const all=lsGet();all.push({...l,id:Date.now(),vence:addD(l.llegada,l.vida_dias),estado:'en bodega'});lsSet(all)},
+ async estado(id,e){if(MODE==='supabase'){const{error}=await sbc.from('lotes').update({estado:e}).eq('id',id);if(error)throw error;return}const all=lsGet(),x=all.find(l=>l.id===id);if(x)x.estado=e;lsSet(all)},
+ async reset(){if(MODE==='supabase'){const{error}=await sbc.rpc('reiniciar_demo');if(error)throw error;return}lsSet(seed())},
+ async alerta(){const{data,error}=await sbc.functions.invoke('alerta-lotes');if(error)throw error;return data}
+};
+const ordenados=()=>[...LOTES].sort((a,b)=>a.vence<b.vence?-1:a.vence>b.vence?1:0);
+const urgentes=()=>ordenados().filter(l=>quedan(l)<=1);
+const remate=l=>`¡Buenas, vecino! Hoy tenemos ${l.producto.toLowerCase()} en su punto, a precio de remate. Escríbenos por aquí y te lo llevamos a la casa en el Centro. ¡Pide antes de las 5 y te llega hoy mismo!`;
+const modeTxt=()=>MODE==='supabase'?'Conectado a Supabase':'Datos en este navegador';
+function appRow(l){const q=quedan(l);return `<div class="lt ${nivel(q)}"><div class="ln"><b>${esc(l.producto)}</b> <small>${esc(l.codigo)}</small><span>Estante ${esc(l.ubicacion)} · ${esc(l.cantidad)} ${esc(l.unidad)} · llegó el ${fcorta(l.llegada)}</span></div><div class="lq">${cuando(q)}</div><div class="lac"><button type="button" data-a="rematar" data-id="${esc(l.id)}">Rematar</button><button type="button" data-a="salio" data-id="${esc(l.id)}">Salió</button></div></div>`}
+function appCell(p){const ls=LOTES.filter(l=>l.ubicacion===p);if(!ls.length)return `<div class="cell"><b>${p}</b><span>libre</span></div>`;const w=ls.reduce((a,b)=>quedan(a)<=quedan(b)?a:b);return `<div class="cell ${nivel(quedan(w))}"><b>${p}</b><span>${esc(w.producto.split(' ')[0])}</span></div>`}
+function appForm(){const libre=PUESTOS.find(p=>!LOTES.some(l=>l.ubicacion===p))||'A1',p0=Object.keys(PROD)[0];return `<form id="nf"><h5>Llegó un lote nuevo</h5><div class="f2"><label>Producto<select name="p">${Object.keys(PROD).map(p=>`<option>${p}</option>`).join('')}</select></label><label>Cantidad<input name="c" type="number" min="1" value="40" required></label><label>Estante<select name="u">${PUESTOS.map(p=>`<option${p===libre?' selected':''}>${p}</option>`).join('')}</select></label></div><div class="fr"><p class="vh" id="vidaH">${vidaTxt(p0)}</p><button class="bt" type="submit">Guardar lote</button></div></form>`}
+const vidaTxt=p=>`Aguanta ${PROD[p][0]} días: vence el ${fcorta(addD(ymd(hoy0()),PROD[p][0]))}.`;
+function appMsg(){return `<div class="msg"><h5>Mensaje de remate · ${esc(MSG.producto)}</h5><p class="wa">${esc(MSG.texto)}</p><div class="mbt"><button type="button" class="bt" data-a="copiar">Copiar</button><button type="button" class="bt2" data-a="cerrar">Listo</button></div></div>`}
+function drawApp(){
+ const el=$('lotes');if(!el)return;
+ const L=ordenados(),c={r:0,a:0,v:0};L.forEach(l=>c[nivel(quedan(l))]++);
+ const fl=new Intl.DateTimeFormat('es-CO',{weekday:'long',day:'numeric',month:'long'}).format(new Date());
+ el.innerHTML=`<div class="la"><header class="lh"><div><div class="wm">Fruver del Centro</div><small>Lotes en bodega · ${esc(fl)}</small></div><span class="mode ${MODE}">${modeTxt()}</span></header>${APPERR?`<p class="aerr">${esc(APPERR)}</p>`:''}<div class="kpi"><div class="r"><b>${c.r}</b>vencen hoy o mañana</div><div class="a"><b>${c.a}</b>en 2 o 3 días</div><div class="v"><b>${c.v}</b>con tiempo</div></div><div class="lc"><div class="ll">${L.map(appRow).join('')||'<p class="cap">No hay lotes en bodega.</p>'}</div><div class="lr"><h5>Mapa de la bodega</h5><div class="map">${PUESTOS.map(appCell).join('')}</div>${MSG?appMsg():appForm()}</div></div></div>`;
+ $('lotesUrl').textContent=MODE==='supabase'?'fruver-lotes · conectada a '+CFG.supabaseUrl.replace(/^https?:\/\//,''):'fruver-lotes · vista previa';
 }
-render();
+async function cargar(){try{LOTES=await DB.list()}catch(e){APPERR='Error con Supabase: '+e.message}drawApp();const m=S[cur]&&S[cur].querySelector('.mac[data-mac]');if(m&&(m.dataset.mac==='sb'||m.dataset.mac==='auto'))setTab(m,m._i)}
+async function accion(fn){try{await fn();APPERR=''}catch(e){APPERR='No se pudo guardar: '+e.message}await cargar()}
+$('lotes').addEventListener('click',async e=>{
+ const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+ if(a==='rematar'){const l=LOTES.find(x=>String(x.id)===b.dataset.id);if(!l)return;MSG={producto:l.producto,texto:remate(l)};await accion(()=>DB.estado(l.id,'rematado'))}
+ else if(a==='salio'){const l=LOTES.find(x=>String(x.id)===b.dataset.id);if(l)await accion(()=>DB.estado(l.id,'vendido'))}
+ else if(a==='cerrar'){MSG=null;drawApp()}
+ else if(a==='copiar'){try{await navigator.clipboard.writeText(MSG.texto);b.textContent='Copiado'}catch(er){b.textContent='No se pudo'}}
+});
+$('lotes').addEventListener('change',e=>{if(e.target.name==='p')$('vidaH').textContent=vidaTxt(e.target.value)});
+$('lotes').addEventListener('submit',async e=>{
+ e.preventDefault();const f=new FormData(e.target),p=f.get('p'),n=LOTES.reduce((m,l)=>Math.max(m,+String(l.codigo).replace(/\D/g,'')||0),100)+1;
+ await accion(()=>DB.add({codigo:'L-'+n,producto:p,cantidad:+f.get('c'),unidad:PROD[p][1],llegada:ymd(hoy0()),vida_dias:PROD[p][0],ubicacion:f.get('u')}));
+});
+async function resetDemo(){MSG=null;SENDST='';await accion(()=>DB.reset())}
+async function enviarAlerta(m){
+ if(MODE!=='supabase'){SENDST='Modo navegador: así se vería el correo. Conecta Supabase para que llegue de verdad.';setTab(m,1);return}
+ SENDST='Enviando…';setTab(m,0);
+ try{const r=await DB.alerta();SENDST=r&&r.enviados?`Enviado a ${r.para}: ${r.enviados} lotes por vencer.`:(r&&(r.mensaje||r.error))||'Sin lotes por vencer.'}catch(e){SENDST='No se pudo enviar: '+e.message}
+ setTab(m,0);
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-send]');if(b)enviarAlerta(b.closest('.mac'))});
+
+// Ventanas de Supabase y de la automatización (leen los mismos lotes)
+const CTXF=`# Fruver del Centro
+
+## Negocio
+Local de frutas y verduras en el Centro de Barranquilla. Clientes de barrio y de paso. Bota fruta cada semana: llega mercancía nueva, se vende la de adelante y la de atrás se daña.
+
+## Objetivo único
+Saber cada mañana qué lote vence primero.
+
+## Datos de cada lote
+- Producto, cantidad y estante
+- Fecha de llegada
+- Días que aguanta según el producto
+
+## Reglas
+- Tono cercano y costeño
+- Nada de login, pagos ni pedidos
+- Que funcione en el celular del dueño`;
+const SQLTXT=`create table lotes (
+  id         bigint generated always as identity primary key,
+  codigo     text not null,
+  producto   text not null,
+  cantidad   numeric not null,
+  unidad     text not null,
+  llegada    date not null default current_date,
+  vida_dias  int  not null,
+  vence      date generated always as (llegada + vida_dias) stored,
+  ubicacion  text not null,
+  estado     text not null default 'en bodega'
+);`;
+const CONTXT=`import { createClient } from '@supabase/supabase-js'
+
+const supabase = createClient(PROJECT_URL, LLAVE_PUBLICA)
+
+// Leer: los lotes en bodega, el que vence primero arriba
+const { data } = await supabase
+  .from('lotes').select('*')
+  .eq('estado', 'en bodega').order('vence')
+
+// Guardar: llegó un lote nuevo
+await supabase.from('lotes').insert({
+  codigo: 'L-110', producto: 'Mango de azúcar',
+  cantidad: 40, vida_dias: 5, ubicacion: 'A2'
+})`;
+const FNTXT=`// supabase/functions/alerta-lotes/index.ts
+const { data: lotes } = await sb.from('lotes').select('*')
+  .eq('estado', 'en bodega')
+  .lte('vence', manana)          // vencen hoy o mañana
+  .order('vence')
+
+await fetch('https://api.resend.com/emails', {
+  method: 'POST',
+  headers: { Authorization: 'Bearer ' + RESEND_API_KEY },
+  body: JSON.stringify({
+    from: 'Fruver del Centro <onboarding@resend.dev>',
+    to: [ALERTA_EMAIL],
+    subject: lotes.length + ' lotes por vencer hoy y mañana',
+    html
+  })
+})
+
+-- y cada mañana a las 6:00, en SQL:
+select cron.schedule('alerta-lotes-diaria', '0 11 * * *', ...)`;
+const sbUrl=p=>(MODE==='supabase'?CFG.supabaseUrl.replace(/^https?:\/\//,''):'supabase.com/dashboard/project/fruver-del-centro')+p;
+const sbTable=()=>`<div class="sbt"><div class="sbh"><b>lotes</b><span>${LOTES.length} filas en bodega · ${MODE==='supabase'?'datos reales del proyecto':'vista con los datos de este navegador'}</span></div><div class="scroll"><table class="t2"><thead><tr><th>id</th><th>codigo</th><th>producto</th><th>cantidad</th><th>unidad</th><th>llegada</th><th>vida_dias</th><th>vence</th><th>ubicacion</th><th>estado</th></tr></thead><tbody>${ordenados().map(l=>`<tr><td>${esc(l.id)}</td><td>${esc(l.codigo)}</td><td>${esc(l.producto)}</td><td>${esc(l.cantidad)}</td><td>${esc(l.unidad)}</td><td>${esc(String(l.llegada).slice(0,10))}</td><td>${esc(l.vida_dias)}</td><td>${esc(String(l.vence).slice(0,10))}</td><td>${esc(l.ubicacion)}</td><td>${esc(l.estado)}</td></tr>`).join('')}</tbody></table></div></div><p class="cap">Lo que se guarda en la app cae aquí. Si cierro el navegador, los lotes siguen.</p>`;
+const mailHtml=()=>{const u=urgentes();return `<div class="mail"><div class="mh"><b>${u.length} lotes por vencer hoy y mañana</b><span>Fruver del Centro &lt;onboarding@resend.dev&gt; · para ${esc(CFG.alertaEmail||'el dueño')} · 6:00 a. m.</span></div><h4>Buenos días. Hay ${u.length} lotes por vencer</h4><table>${u.map(l=>`<tr><td><b>${esc(l.producto)}</b> (${esc(l.codigo)})</td><td>${esc(l.cantidad)} ${esc(l.unidad)}</td><td>Estante ${esc(l.ubicacion)}</td><td>${quedan(l)<=0?'Vence HOY':'Vence mañana'}</td></tr>`).join('')||'<tr><td>Ningún lote vence hoy ni mañana.</td></tr>'}</table><p>Sugerencia: pásalos adelante y manda la oferta del día por WhatsApp.</p></div>`};
+const flowHtml=()=>{const u=urgentes();return `<div class="flow"><div class="stn"><small>pg_cron</small><b>6:00 a. m.</b><span>Todos los días, Supabase despierta la función.</span></div><i></i><div class="stn"><small>tabla lotes</small><b>Revisa los lotes</b><span>Busca los que vencen hoy o mañana.</span></div><i></i><div class="stn hot"><small>alerta-lotes</small><b>${u.length} por vencer</b><span>${esc(u.map(l=>l.producto+' ('+l.ubicacion+')').join(', ')||'Ninguno hoy')}</span></div><i></i><div class="stn"><small>Resend</small><b>Correo al dueño</b><span>Con el estante de cada lote, antes de abrir.</span></div></div><div class="sendrow"><button class="bt" type="button" data-send>Enviar la alerta ahora</button><span>${esc(SENDST||(MODE==='supabase'?'Conectado: el correo llega de verdad a '+(CFG.alertaEmail||'tu correo')+'.':'Modo navegador: muestra cómo llega el correo.'))}</span></div>`};
+const FRUV_PROMPT=`Construye una app web sencilla para "Fruver del Centro", un local de frutas y verduras en el Centro de Barranquilla.
+
+Objetivo único: decir cada mañana qué lote vence primero, para que ninguno se dañe.
+
+Pantallas (solo estas):
+1. Lotes en bodega: ordenados por días de frescura. Rojo si vence hoy o mañana, amarillo en 2 o 3 días, verde los demás. Botones "Rematar" y "Salió".
+2. Mapa de la bodega: estantes A1 a C3 y la nevera, cada puesto con el color de su lote.
+3. Nuevo lote: producto, cantidad, estante y fecha de llegada. Los días que aguanta salen solos según el producto.
+
+Datos: guarda todo en Supabase, en una tabla "lotes". Días que aguanta: mango 5, aguacate 4, papaya 4, banano 5, fresa 3, tomate 7, cebolla cabezona 21.
+
+Al tocar "Rematar", escribe un mensaje corto para WhatsApp, en tono cercano y costeño, ofreciendo ese producto.
+
+Estilo: verde #1f7a3a, amarillo #ffb000, fondo crema #fff7e6. Pensado para el celular del dueño.
+
+NO hagas: login, pagos, pedidos de clientes ni varias sedes.`;
 
 // ===== Ventanas simuladas (demos dentro del deck) =====
-const ICO={claude:['C','#d97757'],gpt:['G','#10a37f'],lov:['L','#e8467c'],arena:['A','#141414'],aa:['A','#3b5bdb'],n8n:['n','#ea4b71']};
+const ICO={sb:['S','#3ecf8e'],gm:['M','#ea4335'],claude:['C','#d97757'],gpt:['G','#10a37f'],lov:['L','#e8467c'],arena:['A','#141414'],aa:['A','#3b5bdb'],n8n:['n','#ea4b71']};
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mark=(c1='#1f7a3a',c2='#ffb000',c3='#7cc36a')=>`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" style="fill:${c1}"/><ellipse cx="50" cy="58" rx="22" ry="27" transform="rotate(-28 50 58)" style="fill:${c2}"/><ellipse cx="42" cy="50" rx="6" ry="10" transform="rotate(-28 42 50)" style="fill:#fff;opacity:.35"/><path d="M57 33 C64 18 80 16 86 19 C80 31 68 36 57 33Z" style="fill:${c3}"/><path d="M55 34 L52 26" style="stroke:${c3};stroke-width:4;stroke-linecap:round"/></svg>`;
 const logo=(k)=>{
@@ -546,11 +748,8 @@ const logo=(k)=>{
 };
 const LOCO=`<div class="loco"><svg viewBox="0 0 220 150" role="img" aria-label="Logo genérico de una manzana sonriente"><defs><radialGradient id="lgA" cx=".35" cy=".3"><stop offset="0" stop-color="#ff8a8a"/><stop offset="1" stop-color="#c40d0d"/></radialGradient><linearGradient id="lgT"><stop offset="0" stop-color="#ff3d00"/><stop offset=".5" stop-color="#ffd000"/><stop offset="1" stop-color="#00b84a"/></linearGradient></defs><ellipse cx="110" cy="92" rx="60" ry="8" fill="#000" opacity=".12"/><path d="M110 30 C80 14 52 34 56 62 C60 88 86 96 110 90 C134 96 160 88 164 62 C168 34 140 14 110 30Z" fill="url(#lgA)"/><path d="M110 30 C112 18 118 10 126 8" stroke="#6b3d12" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M118 20 C132 4 152 8 156 14 C146 26 130 28 118 20Z" fill="#2fbf3a"/><circle cx="94" cy="54" r="6" fill="#fff"/><circle cx="126" cy="54" r="6" fill="#fff"/><circle cx="95" cy="55" r="3" fill="#222"/><circle cx="127" cy="55" r="3" fill="#222"/><path d="M96 70 Q110 82 124 70" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><text x="110" y="128" text-anchor="middle" font-family="'Comic Sans MS',cursive" font-size="30" font-weight="700" fill="url(#lgT)" stroke="#333" stroke-width=".8">FRUVER</text><text x="110" y="145" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="11" fill="#666">fresh &amp; natural</text></svg></div>`;
 const SW=[['#1f7a3a','#fff','Verde mata','Marca y fondos'],['#ffb000','#1a2a1f','Mango','Ofertas y botones'],['#fff7e6','#1a2a1f','Crema','Fondos claros'],['#1a2a1f','#fff','Tinta','Textos'],['#e2482b','#fff','Tomate','Urgente, poco']];
-const APPS2=()=>`<div class="aps">
-<div class="ap ig"><div class="lg">${mark('#fff7e6','#ffb000','#1f7a3a')}<div class="wm">Fruver del Centro</div></div><b>Mango de azúcar</b><span>Hoy a $2.500 la unidad</span><i>Pide por WhatsApp</i></div>
-<div class="ap bag"><div>${mark()}<span class="wm">Fruver</span></div><em>Bolsa kraft</em></div>
-<div class="ap sign"><div>${logo('hz')}</div><span></span><em>Letrero</em></div>
-<div class="ap apr"><div>${mark('#1f7a3a','#ffb000','#fff7e6')}</div><em>Delantal</em></div></div>`;
+const L=k=>pic(LOGOF[k],logo(k),'Logo Fruver del Centro');
+const APPS2=()=>`<div class="aps">${pic('post-instagram.png',`<div class="ap ig"><div class="lg">${mark('#fff7e6','#ffb000','#1f7a3a')}<div class="wm">Fruver del Centro</div></div><b>Mango de azúcar</b><span>Hoy a $2.500 la unidad</span><i>Pide por WhatsApp</i></div>`,'Post de Instagram')}${pic('bolsa.png',`<div class="ap bag"><div>${mark()}<span class="wm">Fruver</span></div><em>Bolsa kraft</em></div>`,'Bolsa kraft')}${pic('letrero.png',`<div class="ap sign"><div>${logo('hz')}</div><span></span><em>Letrero</em></div>`,'Letrero')}${pic('delantal.png',`<div class="ap apr"><div>${mark('#1f7a3a','#ffb000','#fff7e6')}</div><em>Delantal</em></div>`,'Delantal')}</div>`;
 const LB=[
  {t:'Imágenes',u:'arena.ai/leaderboard/text-to-image',w:'GPT Image 2.5',by:'OpenAI · se usa en ChatGPT',sc:'1430',un:'puntos Arena · votos a ciegas',vs:[1378,'MAI-Image-2.7'],use:'Logos, fotos de producto y piezas gráficas.',rest:[['#5','MAI-Image-2.7 (Microsoft)','1378']],n:'Claude no genera imágenes: piensa la marca y escribe el prompt.'},
  {t:'Apps web',u:'arena.ai/leaderboard/webdev',w:'Claude Fable 5.2 y Opus 5.5',by:'Anthropic · empate en el primer lugar',sc:'1818',un:'puntos Arena · votos a ciegas',vs:[1771,'GPT-6.2 Astra'],use:'Páginas, apps y prototipos que funcionan.',rest:[['#3','Claude Sonnet 5.5','1772'],['#4','GPT-6.2 Astra (OpenAI)','1771']],n:'Los tres primeros puestos son de Claude.'},
@@ -561,29 +760,27 @@ const LB=[
 ];
 const lbBody=l=>`<div class="lb"><div class="win"><span class="rk">#1 · ${esc(l.t)}</span><h4>${esc(l.w)}</h4><p>${esc(l.by)}</p><div class="sc">${esc(l.sc)}</div>${l.un?`<p class="un">${esc(l.un)}</p>`:''}${l.vs?`<p class="wr">Le gana a ${esc(l.vs[1])} en <b>${Math.round(100/(1+10**(-((l.vs[2]||+l.sc)-l.vs[0])/400)))} de cada 100</b> votos</p>`:''}<p>Úsalo para: ${esc(l.use)}</p></div><div class="rest">${l.rest.map(r=>`<div><span>${esc(r[0])}</span><span>${esc(r[1])}</span><span>${esc(r[2])}</span></div>`).join('')}<p>${esc(l.n)}</p></div></div>`;
 const mdHtml=t=>{let h='',ul=false;for(const ln of t.split('\n')){const li=ln.startsWith('- ');if(ul&&!li){h+='</ul>';ul=false}if(ln.startsWith('## '))h+=`<h5>${esc(ln.slice(3))}</h5>`;else if(ln.startsWith('# '))h+=`<h4>${esc(ln.slice(2))}</h4>`;else if(li){if(!ul){h+='<ul>';ul=true}h+=`<li>${esc(ln.slice(2))}</li>`}else if(ln.trim())h+=`<p>${esc(ln)}</p>`}return h+(ul?'</ul>':'')};
-const WAYK=[
- {i:'claude',u:'claude.ai/new',ask:'Diséñame el sistema completo sin escribir código, para montarlo hoy en 30 minutos:\n\n1. Los campos exactos del formulario en Tally, con tipo de campo y si es obligatorio.\n2. Las columnas de la hoja de Google Sheets donde caen las respuestas, con una fórmula útil para el dueño.\n3. Los mensajes automáticos de WhatsApp Business: bienvenida, respuesta rápida y ausencia.\n4. El paso a paso para conectar Tally con Google Sheets.',out:['Formulario de Tally con los campos del pedido','Hoja de Google Sheets que se llena sola','Mensajes rápidos de WhatsApp Business','Montado en 30 minutos, sin código']},
- {i:'lov',u:'lovable.dev',ask:'Construye una app web para celular que cumpla solo el objetivo.\n\n- Máximo 3 pantallas.\n- Guarda los datos en Supabase con las tablas mínimas.\n- Llénala con datos reales del negocio, no "Producto 1".\n- Botones grandes, textos en español con el tono del contexto.\n\nNO hagas: login de clientes, pagos en línea, blog ni panel de estadísticas.',out:['App de máximo 3 pantallas','Datos guardados en Supabase','Datos reales, lista para probar como cliente','Nada fuera del objetivo']},
- {i:'claude',u:'claude.ai/new',ask:'Diseña el flujo de automatización en n8n que cumpla el objetivo:\n\n1. El disparador: qué evento lo inicia.\n2. Cada nodo en orden: qué hace y qué datos pasa al siguiente.\n3. Dónde entra la IA y el prompt exacto, con las reglas del negocio.\n4. Qué pasa si algo falla.\n\nDespués escribe el prompt del asistente que responde a los clientes.',out:['Flujo de n8n nodo por nodo','El prompt del asistente con las reglas','Plan para cuando algo falla','Listo para montar en n8n o Make']}
-];
-function ctxMd(){const e=st.ex!=null?EX[st.ex]:null,ob=objs(),o=ob&&st.obj!=null?ob[st.obj]:null,w=st.way!=null?WAY[st.way]:null;if(!e||!o||!w)return null;return `# ${e.t}\n\n## Negocio\n${e.d} Ubicación: ${e.pl}.\n\n## Objetivo único\n${o.t}. ${o.d}\n\n## Cómo lo construimos\n${w.t}: ${w.x}.\n\n## Reglas\n- Tono cercano y costeño, en español de Colombia.\n- Una sola cosa bien hecha: nada fuera del objetivo.\n- Datos reales del negocio, no de ejemplo.\n- Que funcione desde el celular.`}
-const NOVOTE=[{t:'Esperando votos',i:'claude',u:'claude.ai/new',r:()=>'<div class="pl-out"><h4>Primero voten</h4><p>Completen los hitos 1, 2 y 3 y aquí aparecen el contexto y el encargo, listos para copiar.</p></div>'}];
 const MACS={
  lb:{f:'Datos consultados el 9 de diciembre de 2026 en Arena y Artificial Analysis. Confirmar el día de la charla.',tabs:()=>LB.map(l=>({t:l.t,i:l.i||'arena',u:l.u,r:()=>lbBody(l)}))},
- logoLoco:{f:'Simulación del resultado típico.',tabs:()=>[{t:'ChatGPT',i:'gpt',u:'chatgpt.com',p:'Hazme un logo para un fruver.',r:()=>LOCO+'<p class="cap">Sale algo. ¿Pero de qué fruver? Podría ser de cualquiera en el mundo.</p><div class="miss"><span>Sin colores definidos</span><span>Sin versiones</span><span>Sin reglas de uso</span><span>No dice nada del barrio</span></div>'}]},
+ logoLoco:{f:'Simulación del resultado típico.',tabs:()=>[{t:'ChatGPT',i:'gpt',u:'chatgpt.com',p:'Hazme un logo para un fruver.',r:()=>'<div class="loco-slot">'+pic('logo-a-la-loca.png',LOCO,'Logo a la loca')+'</div><p class="cap">Sale algo. ¿Pero de qué fruver? Podría ser de cualquiera en el mundo.</p><div class="miss"><span>Sin colores definidos</span><span>Sin versiones</span><span>Sin reglas de uso</span><span>No dice nada del barrio</span></div>'}]},
  logoBien:{f:'Simulación del resultado esperado. Los prompts completos se copian con el botón.',tabs:()=>[
   {t:'1 · Brief',i:'claude',u:'claude.ai/new',p:'Actúa como director de marca. Antes de proponer nada, hazme máximo 5 preguntas.\n\nMi negocio: Fruver del Centro, un local de frutas y verduras en el Centro de Barranquilla.\nClientes: vecinos del barrio y gente de paso. Muchos piden por WhatsApp.\nDiferencial: fruta fresca del día y trato cercano, costeño.\nCompetencia: supermercados de cadena y vendedores ambulantes.\n\nCuando te responda, escribe un brief en markdown con: propósito, público, personalidad en 3 adjetivos, tono de voz con 3 frases de ejemplo y lo que NO somos.',r:()=>`<div class="pl-out"><h4>Fruver del Centro · Brief</h4><h5>Propósito</h5><p>Que el barrio coma fruta fresca del día sin salir de la casa.</p><h5>Público</h5><p>Vecinos del Centro y gente de paso que pide por WhatsApp.</p><h5>Personalidad</h5><p>Fresco, cercano, rendidor.</p><h5>Tono</h5><ul><li>"¡Buenas, vecino! Llegó el mango."</li><li>"Hoy su plata rinde más."</li><li>"Se lo llevamos a la casa."</li></ul><h5>No somos</h5><p>Un supermercado frío ni un vendedor de afán.</p></div><p class="cap">Antes, Claude preguntó horario, zona de domicilio, precios, redes y qué los hace distintos.</p>`},
   {t:'2 · Sistema',i:'claude',u:'claude.ai/new',p:'Con ese brief, define un sistema de identidad visual en markdown:\n\n- Paleta de 4 a 5 colores con código hex y para qué se usa cada uno.\n- 2 tipografías de Google Fonts (títulos y texto) y por qué.\n- Concepto del logo: la idea, el símbolo y qué debe comunicar.\n- Versiones: principal, horizontal, ícono para redes y una sola tinta.\n- Reglas: tamaño mínimo, fondos permitidos y 3 cosas que no se hacen.\n\nAl final escribe un prompt en inglés, listo para un generador de imágenes, que dibuje el logo siguiendo exactamente este sistema.',r:()=>`<div class="sws">${SW.map(s=>`<div style="background:${s[0]};color:${s[1]};${s[0]==='#fff7e6'?'border:1px solid #e3d9c6':''}">${s[2]}<br>${s[0]}<br><span style="font-weight:500">${s[3]}</span></div>`).join('')}</div><div class="sys"><div><h5>Tipografías</h5><p class="wm" style="font-size:2em;color:#1f7a3a">Baloo 2 · títulos</p><p>Plus Jakarta Sans · textos</p></div><div><h5>Reglas</h5><ul><li>Logo de mínimo 24 px</li><li>Solo sobre verde, crema o blanco</li><li>Sin degradados, sin sombras, sin caritas</li></ul></div></div><p class="cap">Concepto: un mango maduro dentro del círculo verde. Fresco, del día y del barrio.</p>`},
-  {t:'3 · Logo',i:'gpt',u:'chatgpt.com',p:'(Prompt en inglés que escribió Claude en el paso 2)\n\nGenerate 3 variations. Flat vector style, plain white background, no mockup, no extra text. The name "Fruver del Centro" must be spelled exactly and be legible at small sizes. Use only the hex colors from the system.',r:()=>`<div class="lvs"><figure>${logo('main')}<figcaption>Principal</figcaption></figure><figure>${logo('hz')}<figcaption>Horizontal</figcaption></figure><figure>${logo('ic')}<figcaption>Ícono para redes</figcaption></figure><figure>${logo('one')}<figcaption>Una sola tinta</figcaption></figure></div>`},
+  {t:'3 · Logo',i:'gpt',u:'chatgpt.com',p:'(Prompt en inglés que escribió Claude en el paso 2)\n\nGenerate 3 variations. Flat vector style, plain white background, no mockup, no extra text. The name "Fruver del Centro" must be spelled exactly and be legible at small sizes. Use only the hex colors from the system.',r:()=>`<div class="lvs"><figure>${L('main')}<figcaption>Principal</figcaption></figure><figure>${L('hz')}<figcaption>Horizontal</figcaption></figure><figure>${L('ic')}<figcaption>Ícono para redes</figcaption></figure><figure>${L('one')}<figcaption>Una sola tinta</figcaption></figure></div>`},
   {t:'4 · Aplicaciones',i:'gpt',u:'chatgpt.com',p:'Con el logo elegido y el mismo sistema (colores hex y tipografías exactos), crea:\n\n1. Un post cuadrado de Instagram con la oferta "Mango de azúcar, hoy a $2.500".\n2. Una bolsa de papel kraft con el logo.\n3. El letrero de la fachada del local.\n4. El delantal del vendedor.\n\nQue las cuatro piezas se vean de la misma marca.',r:()=>APPS2()}
  ]},
- app:{f:'Simulación del resultado típico de cada prompt en Lovable o v0.',tabs:()=>[
+ app:{f:'Copien el prompt con el botón y péguenlo en Lovable o v0.',tabs:()=>[
   {t:'A la loca',i:'lov',u:'lovable.dev',p:'Hazme una app para un fruver.',r:()=>`<div class="web"><nav><b>FreshMart</b><span>Tienda</span><span>Blog</span><span>Iniciar sesión</span><span>Carrito (0)</span></nav><div class="hero"><h4>Bienvenido a nuestra tienda</h4><p>Los mejores productos al mejor precio</p><i>Comprar ahora</i></div><div class="gr"><div>Producto 1<br>$0.00</div><div>Producto 2<br>$0.00</div><div>Producto 3<br>$0.00</div><div>Producto 4<br>$0.00</div></div><footer>Pasarela de pagos · Newsletter · Términos</footer></div><div class="miss"><span>Login que nadie pidió</span><span>Productos de mentira</span><span>Pagos sin configurar</span><span>No dice dónde ni para quién</span></div>`},
-  {t:'Con bases',i:'lov',u:'lovable.dev',p:'Construye una app web sencilla para "Fruver del Centro", un local de frutas y verduras en el Centro de Barranquilla.\n\nObjetivo único: recibir pedidos a domicilio sin perder ninguno.\n\nPantallas (solo estas):\n1. Catálogo: productos con foto, precio y botón "Agregar".\n2. Pedido: resumen, nombre, teléfono y dirección. Botón "Enviar por WhatsApp" con el pedido ya escrito.\n3. Panel del dueño: pedidos del día con estado (nuevo, en camino, entregado).\n\nDatos reales: mango de azúcar $2.500 c/u, aguacate $4.000, tomate $3.200 la libra, cebolla cabezona $2.800 la libra, banano $600 c/u.\n\nEstilo: verde #1f7a3a, amarillo #ffb000, fondo crema #fff7e6. Pensado para celular.\n\nNO hagas: login de clientes, pagos en línea, blog ni varias sedes.',r:()=>`<div class="phone"><header><div class="wm">Fruver del Centro</div><small>Domicilios en el Centro · hoy</small></header><ul><li><span>Mango de azúcar</span><small>$2.500 c/u</small><i class="n">2</i></li><li><span>Aguacate</span><small>$4.000 c/u</small><i class="n">1</i></li><li><span>Tomate</span><small>$3.200 lb</small><i>+</i></li><li><span>Cebolla cabezona</span><small>$2.800 lb</small><i>+</i></li><li><span>Banano</span><small>$600 c/u</small><i>+</i></li></ul><footer>Enviar pedido por WhatsApp · $9.000</footer></div><div class="miss good"><span>3 pantallas</span><span>Productos reales</span><span>Pedido directo a WhatsApp</span><span>Sin login ni pagos</span></div>`}
+  {t:'Con bases',i:'lov',u:'lovable.dev',p:FRUV_PROMPT,r:()=>pic('app-lovable.png','<div class="pl-out"><h4>Lo que sale</h4><ul><li>Los lotes ordenados por días de frescura</li><li>El mapa de la bodega por colores</li><li>El formulario de lote nuevo</li><li>El mensaje de remate para WhatsApp</li></ul><p>Funcionando, en la siguiente diapositiva.</p></div>','App de lotes hecha en Lovable')+'<div class="miss good"><span>Una sola cosa</span><span>Datos en Supabase</span><span>Mapa de la bodega</span><span>Sin login ni pagos</span></div>'}
  ]},
- build:{f:'Copien el contexto primero y después el encargo. Plan B: la versión del Fruver ya construida.',tabs:()=>{const c=ctxMd();if(!c)return NOVOTE;const w=WAYK[st.way],tool=WAY[st.way].x;return[
-  {t:'contexto.md',i:'claude',u:'claude.ai/new',p:c,r:()=>`<div class="pl-out">${mdHtml(c)}</div>`},
-  {t:'El encargo',i:w.i,u:w.u,p:'Este es el contexto de mi negocio:\n\n'+c+'\n\n'+w.ask,r:()=>`<div class="pl-out"><h4>Lo que debe salir</h4><p>Con ${esc(tool)}:</p><ul>${w.out.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><p class="cap">Si no está en el objetivo, no se construye.</p>`}]}}
+ sb:{f:'Supabase guarda los lotes: la app lee y escribe aquí.',tabs:()=>[
+  {t:'Table editor',i:'sb',u:sbUrl('/editor'),r:sbTable},
+  {t:'SQL',i:'sb',u:sbUrl('/sql'),r:()=>`<pre class="code">${esc(SQLTXT)}</pre><p class="cap">Una tabla. La fecha de vencimiento se calcula sola: llegada más los días que aguanta.</p>`},
+  {t:'Conexión',i:'sb',u:'fruver-lotes · código de la app',r:()=>`<div class="conn"><pre class="code">${esc(CONTXT)}</pre><ul><li>Dos datos: la URL del proyecto y la llave pública.</li><li>La app lee los lotes ordenados por vencimiento.</li><li>Cada lote nuevo queda guardado, aunque se cierre el navegador.</li><li>${MODE==='supabase'?'Esta presentación está conectada ahora mismo.':'Esta presentación usa el navegador hasta que exista config.js.'}</li></ul></div>`}]},
+ auto:{f:'La función alerta-lotes corre en Supabase y manda el correo con Resend.',tabs:()=>[
+  {t:'El flujo',i:'sb',u:sbUrl('/functions/alerta-lotes'),r:flowHtml},
+  {t:'El correo',i:'gm',u:'mail.google.com',r:mailHtml},
+  {t:'El código',i:'sb',u:'supabase/functions/alerta-lotes/index.ts',r:()=>`<pre class="code">${esc(FNTXT)}</pre>`}]}
 };
 function macInit(m){
  const k=m.dataset.mac;
@@ -611,42 +808,37 @@ function setTab(m,n){
  let p=0;const step=Math.max(2,Math.ceil(tb.p.length/80));
  m._tm=setInterval(()=>{p+=step;tx.textContent=tb.p.slice(0,p);q.scrollTop=q.scrollHeight;if(p>=tb.p.length)finish(m)},18);
 }
-document.querySelectorAll('.mac').forEach(macInit);
+document.querySelectorAll('.mac[data-mac]').forEach(macInit);
+document.querySelectorAll('[data-img]').forEach(d=>{d.outerHTML=pic(d.dataset.img,MISS(d.dataset.img),'Foto de la bodega del Fruver')});
+$('ctxF').textContent=CTXF;
 $('pick6').innerHTML=[['Imágenes y logos','ChatGPT','GPT Image 2.5, #1 en Arena'],['Apps y páginas web','Claude','Fable 5.2 y Opus 5.5, #1 en WebDev'],['Agentes y automatización','Claude','Fable 5.2, #1 en agentes'],['Escribir y conversar','Gemini','Gemini 4 Carbon, #1 en texto'],['Video','Gemini','Omni 1.2 Flash, #1 en video'],['Razonar y analizar','Claude','Fable 5.2, 65 en Artificial Analysis']].map(x=>`<div><small>${x[0]}</small><b>${x[1]}</b><span>${x[2]}</span></div>`).join('');
-$('vsA').innerHTML='<h3>A la loca: <span>1 prompt, 1 dibujo</span></h3>'+LOCO;
-$('vsB').innerHTML='<h3>Con bases: <span>4 prompts, 1 marca</span></h3><div class="vsb"><div class="sws">'+SW.map(s=>`<div style="background:${s[0]};color:${s[1]};min-height:6vmin;${s[0]==='#fff7e6'?'border:1px solid #e3d9c6':''}">${s[0]}</div>`).join('')+'</div>'+logo('main')+logo('hz')+logo('one')+'</div><div style="margin-top:1.2vmin">'+APPS2().replace('class="aps"','class="aps four"')+'</div>';
+$('vsA').innerHTML='<h3>A la loca: <span>1 prompt, 1 dibujo</span></h3><div class="loco-slot">'+pic('logo-a-la-loca.png',LOCO,'Logo a la loca')+'</div>';
+$('vsB').innerHTML='<h3>Con bases: <span>4 prompts, 1 marca</span></h3><div class="vsb"><div class="sws">'+SW.map(s=>`<div style="background:${s[0]};color:${s[1]};min-height:6vmin;${s[0]==='#fff7e6'?'border:1px solid #e3d9c6':''}">${s[0]}</div>`).join('')+'</div>'+L('main')+L('hz')+L('one')+'</div><div style="margin-top:1.2vmin">'+APPS2().replace('class="aps"','class="aps four"')+'</div>';
 
 const S=[...document.querySelectorAll('.s')];
 let cur=0;
 try{const h=+(location.hash.match(/^#s(\d+)$/)||[])[1];if(h>=1&&h<=S.length)cur=h-1}catch(e){}
-function go(n){const back=n<cur;cur=Math.max(0,Math.min(S.length-1,n));const mc=S[cur].querySelector('.mac');if(mc)setTab(mc,back&&mc.dataset.frag!=null?99:0);S.forEach((s,i)=>s.classList.toggle('on',i===cur));$('ct').textContent=`${cur+1} / ${S.length}`;$('prog').style.width=((cur+1)/S.length*100)+'%';try{history.replaceState(null,'','#s'+(cur+1))}catch(e){}}
+function go(n){const back=n<cur;cur=Math.max(0,Math.min(S.length-1,n));const mc=S[cur].querySelector('.mac[data-mac]');if(S[cur].querySelector('#lotes'))cargar();if(mc)setTab(mc,back&&mc.dataset.frag!=null?99:0);S.forEach((s,i)=>s.classList.toggle('on',i===cur));$('ct').textContent=`${cur+1} / ${S.length}`;$('prog').style.width=((cur+1)/S.length*100)+'%';try{history.replaceState(null,'','#s'+(cur+1))}catch(e){}}
 go(cur);
+DB.init().then(cargar);
 
-function pick(key,i){
- const len=key==='obj'?(objs()||[]).length:(key==='ex'?EX:WAY).length;
- if(i!=null&&i>=len)return;
- st[key]=st[key]===i?null:i;
- if(key==='ex')st.obj=null;
- save();render();
-}
-document.querySelectorAll('[data-vote]').forEach(s=>s.addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)pick(s.dataset.vote,+b.dataset.i)}));
 
-function step(d){const m=S[cur].querySelector('.mac[data-frag]');if(m){if(d>0&&m._tm){finish(m);return}const n=m._i+d;if(n>=0&&n<m._tabs.length){setTab(m,n);return}}else{const q=S[cur].querySelector('.mac');if(q&&d>0&&q._tm){finish(q);return}}go(cur+d)}
+function step(d){const m=S[cur].querySelector('.mac[data-frag]');if(m){if(d>0&&m._tm){finish(m);return}const n=m._i+d;if(n>=0&&n<m._tabs.length){setTab(m,n);return}}else{const q=S[cur].querySelector('.mac[data-mac]');if(q&&d>0&&q._tm){finish(q);return}}go(cur+d)}
 $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
-$('reset').onclick=()=>{st={ex:null,obj:null,way:null};save();render()};
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('ptxt').textContent);$('copy').textContent='Copiado'}catch(e){$('copy').textContent='No se pudo copiar'}setTimeout(()=>$('copy').textContent='Copiar',1600)};
+$('reset').onclick=resetDemo;
 async function fs(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){$('fs').textContent='No disponible aquí'}}
 $('fs').onclick=fs;
 document.addEventListener('fullscreenchange',()=>{$('fs').textContent=document.fullscreenElement?'Salir':'Pantalla completa'});
 
 document.addEventListener('keydown',e=>{
  if(e.metaKey||e.ctrlKey||e.altKey)return;
+ if(e.target.closest&&e.target.closest('input,select,textarea'))return;
  const k=e.key;
+ if(k===' '&&e.target.closest&&e.target.closest('button'))return;
  if(['ArrowRight','PageDown',' '].includes(k)){e.preventDefault();step(1)}
  else if(['ArrowLeft','PageUp'].includes(k)){e.preventDefault();step(-1)}
  else if(k==='Home')go(0);else if(k==='End')go(S.length-1);
  else if(k==='f'||k==='F')fs();
- else{const v=S[cur].dataset.vote;if(v&&/^[0-3]$/.test(k))k==='0'?(st[v]=null,v==='ex'&&(st.obj=null),save(),render()):pick(v,+k-1)}
 });
 
 let t;const wake=()=>{$('bar').classList.remove('idle');clearTimeout(t);t=setTimeout(()=>$('bar').classList.add('idle'),2500)};
