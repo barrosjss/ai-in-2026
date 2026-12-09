@@ -305,6 +305,53 @@ p.l b{color:var(--ink);font-weight:700}
 .mail table{border-collapse:collapse;margin-bottom:1.2vmin}.mail td{padding:.6vmin 1.6vmin .6vmin 0;border-bottom:1px solid #eee}
 .mail p{margin:0}
 @media(max-width:760px){.ph3,.lc,.conn,.flow{grid-template-columns:minmax(0,1fr)}.flow>i{width:.6vmin;height:3vmin;justify-self:center}.lt{grid-template-columns:minmax(0,1fr) auto}.lac{grid-column:span 2}}
+
+/* Pasos guiados */
+.lvr{display:grid;gap:1.4vmin;align-content:start;font-size:clamp(13px,1.9vmin,21px);line-height:1.4}
+.ai{background:var(--card);border:1px solid var(--line);border-radius:1.6vmin;padding:1.6vmin 2vmin}
+.ai small{display:block;font-weight:800;color:#e8467c;margin-bottom:.6vmin}
+.ai.sb small{color:#3ecf8e}
+.ai ul{margin:.4vmin 0 0;padding-left:1.2em}.ai p{margin:0}
+.tip{border-left:.6vmin solid var(--or);padding:.4vmin 0 .4vmin 1.6vmin;color:var(--mute);margin:0}
+.tip b{color:var(--ink)}
+.ui{border:1px solid var(--line);border-radius:1.4vmin;overflow:hidden;background:light-dark(#fafafa,#171717)}
+.uih{display:flex;justify-content:space-between;align-items:center;gap:1vmin;flex-wrap:wrap;padding:1vmin 1.6vmin;border-bottom:1px solid var(--line);font-weight:800;font-size:clamp(12px,1.7vmin,18px)}
+.uih div{display:flex;gap:.8vmin;flex-wrap:wrap}
+.uib{padding:1.6vmin;display:grid;gap:1.2vmin}
+.bm{display:inline-block;border-radius:.9vmin;padding:.5vmin 1.4vmin;font-weight:700;font-size:clamp(11px,1.6vmin,17px);background:var(--line);color:var(--ink)}
+.bm.g{background:#3ecf8e;color:#0b2a1a}.bm.p{background:#e8467c;color:#fff}.bm.k{background:var(--ink);color:var(--bg)}
+.hl{outline:.45vmin solid var(--or);outline-offset:.35vmin}
+.fld{display:grid;gap:.4vmin;font-size:clamp(11px,1.6vmin,17px)}
+.fld span{color:var(--mute);font-weight:700}
+.fld code{border:1px solid var(--line);border-radius:.8vmin;padding:.6vmin 1vmin;background:var(--bg);font-family:ui-monospace,Menlo,monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fld em{font-style:normal;color:var(--mute);font-size:.9em}
+.nums{counter-reset:n;display:grid;gap:1vmin;margin:0;padding:0;list-style:none;font-size:clamp(13px,2vmin,22px);line-height:1.35}
+.nums li{counter-increment:n;display:flex;gap:1.2vmin;align-items:baseline}
+.nums li::before{content:counter(n);flex:none;width:3vmin;height:3vmin;min-width:20px;min-height:20px;border-radius:50%;background:var(--or);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.8em}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:2.4vmin;align-items:start}
+.code.sm{font-size:clamp(11px,1.5vmin,16px);padding:1.4vmin 1.8vmin}
+.lfn{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:1.2vmin;align-items:center;padding:.8vmin 0;border-bottom:1px solid var(--line);font-size:clamp(12px,1.7vmin,18px)}
+.lfn b{font-family:ui-monospace,Menlo,monospace}.lfn span{color:var(--mute)}
+.ok,.lfn .ok{color:#2f9e5b;font-weight:800}
+/* Explorar */
+.xp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3vmin}
+.xc{border-top:.8vmin solid var(--or);padding-top:1.8vmin;display:flex;flex-direction:column;gap:1.2vmin}
+.xc h3{margin:0;font-size:clamp(18px,3.2vmin,38px);line-height:1.1}
+.xc p{margin:0;font-size:clamp(13px,2vmin,22px);color:var(--mute);line-height:1.35}
+.xc p b{color:var(--ink)}
+.xc .fv{background:var(--line);border-radius:1.2vmin;padding:1.2vmin 1.4vmin;color:var(--ink)}
+.xc .fv b{color:var(--or)}
+.xc ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:.8vmin}
+.xc li{border:2px solid var(--line);border-radius:99px;padding:.3vmin 1.3vmin;font-size:clamp(11px,1.7vmin,18px);font-weight:700}
+.sec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6vmin 3.2vmin}
+.sec div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.2vmin 1.4vmin;align-items:baseline}
+.sec i{grid-row:span 2;min-width:1.4em;font-style:normal;font-weight:800;color:var(--or);font-size:clamp(16px,2.6vmin,30px)}
+.sec b{font-size:clamp(14px,2.3vmin,26px);line-height:1.2}
+.sec span{color:var(--mute);font-size:clamp(12px,1.8vmin,20px);line-height:1.35}
+.list.many{grid-template-columns:repeat(2,minmax(0,1fr));gap:2.2vmin 4vmin}
+.list.many li{font-size:clamp(15px,2.6vmin,30px)}.list.many li>span{min-width:1.2em}
+.list.many li small{display:block;font-size:.62em;font-weight:500;color:var(--mute);margin-top:.4vmin}
+@media(max-width:760px){.two,.xp,.sec,.list.many{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -314,7 +361,7 @@ p.l b{color:var(--ink);font-weight:700}
 <section class="s">
   <div class="k">Startup Week · Hackathon Econova</div>
   <h1>IA y no-code:<br>construir lo justo</h1>
-  <p class="l">Un taller para salir con un MVP en la cabeza y las herramientas en la mano.</p>
+  <p class="l"><b style="color:var(--ink)">Desarrollo de productos digitales con IA y no-code.</b> Un taller para salir con un MVP en la cabeza y las herramientas en la mano.</p>
   <div class="who"><div class="dot">JB</div><div><b>Jesús Barros</b><span>COO &amp; Co-Founder, FOMO</span></div></div>
 </section>
 
@@ -489,9 +536,21 @@ p.l b{color:var(--ink);font-weight:700}
 </section>
 
 <section class="s mac-s">
+  <div class="k">Demo 2 · Paso a paso en Lovable</div>
+  <h2 class="h2s">Del prompt a una app publicada</h2>
+  <div class="mac" data-mac="lovPasos" data-frag></div>
+</section>
+
+<section class="s mac-s">
   <div class="k">Funcionando</div>
   <h2 class="h2s">La app de lotes del Fruver, en vivo</h2>
   <div class="mac static"><div class="mt"><div class="dots"><i></i><i></i><i></i></div><div class="tbs"><span class="tb on"><b style="background:#1f7a3a">F</b>Fruver · Lotes</span></div></div><div class="ub"><span id="lotesUrl">fruver-lotes · vista previa</span></div><div class="mb" id="lotes"></div><div class="mf">Prueben: toquen "Rematar" en el lote que vence primero o registren un lote nuevo.</div></div>
+</section>
+
+<section class="s mac-s">
+  <div class="k">Demo 3 · Lovable + Supabase</div>
+  <h2 class="h2s">Conectamos la app a una base de datos de verdad</h2>
+  <div class="mac" data-mac="lovSb" data-frag></div>
 </section>
 
 <section class="s mac-s">
@@ -501,15 +560,73 @@ p.l b{color:var(--ink);font-weight:700}
 </section>
 
 <section class="s mac-s">
+  <div class="k">Demo 4 · Configurar la automatización</div>
+  <h2 class="h2s">Cuatro pasos para que el correo salga solo</h2>
+  <div class="mac" data-mac="autoPasos" data-frag></div>
+</section>
+
+<section class="s mac-s">
   <div class="k">Automatización</div>
-  <h2 class="h2s">El dueño se entera antes de que se dañe</h2>
+  <h2 class="h2s">Resultado: el dueño se entera antes de que se dañe</h2>
   <div class="mac" data-mac="auto" data-frag></div>
+</section>
+
+<section class="s hot">
+  <div class="k" style="color:#fff">Para seguir</div>
+  <h2>Lo que les recomiendo explorar después de hoy</h2>
+  <p class="l">Nada de esto hace falta para el MVP. Todo esto hace falta para que crezca.</p>
+</section>
+
+<section class="s">
+  <div class="k">Explorar 1 · Para que exista en internet</div>
+  <h2 class="h2s">Código, dirección y casa</h2>
+  <div class="xp">
+    <div class="xc"><h3>Git y GitHub</h3><p><b>Git</b> guarda cada versión del código. <b>GitHub</b> la guarda en la nube y permite trabajar en equipo sin pisarse.</p><p class="fv"><b>En el Fruver:</b> Lovable sincroniza el proyecto con GitHub. El código es de ustedes aunque mañana cambien de herramienta.</p><ul><li>commit</li><li>branch</li><li>pull request</li><li>GitHub Desktop</li></ul></div>
+    <div class="xc"><h3>Dominio</h3><p>La dirección propia del producto: <b>fruverdelcentro.com</b> en vez de un subdominio prestado.</p><p class="fv"><b>En el Fruver:</b> da confianza al cliente y permite correos @fruverdelcentro.com, que no caen en spam.</p><ul><li>.com y .co</li><li>DNS</li><li>Cloudflare</li><li>Namecheap</li></ul></div>
+    <div class="xc"><h3>Servidores y hosting</h3><p>Dónde corre la app. Hoy casi nadie alquila un servidor: se usa <b>hosting administrado</b> que escala solo.</p><p class="fv"><b>En el Fruver:</b> Lovable publica la página y Supabase guarda los datos y corre la función. Cero servidores que mantener.</p><ul><li>frontend y backend</li><li>Vercel</li><li>Netlify</li><li>Supabase</li></ul></div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="k">Explorar 2 · Para conectarse con el mundo</div>
+  <h2 class="h2s">No construyan lo que ya existe: conéctenlo</h2>
+  <div class="xp">
+    <div class="xc"><h3>APIs</h3><p>La forma en que dos programas se hablan: uno pide, el otro responde con datos.</p><p class="fv"><b>En el Fruver:</b> hoy usamos dos. La app le pide los lotes a Supabase y la función le pide a Resend que mande el correo.</p><ul><li>REST</li><li>JSON</li><li>llaves de API</li><li>webhooks</li></ul></div>
+    <div class="xc"><h3>Servicios de terceros</h3><p>Funciones completas que se alquilan por uso. Lean la página de precios antes de integrar: muchos cobran por mensaje.</p><p class="fv"><b>En el Fruver:</b> Twilio para avisar por WhatsApp o SMS, Google Maps o Mapbox para los domicilios, Wompi o Mercado Pago para cobrar.</p><ul><li>Twilio</li><li>Google Maps</li><li>Mapbox</li><li>Wompi</li></ul></div>
+    <div class="xc"><h3>Tiempo real</h3><p>La pantalla se actualiza sola cuando cambian los datos, sin recargar.</p><p class="fv"><b>En el Fruver:</b> el vendedor remata un lote desde el celular y el dueño lo ve al instante en la caja.</p><ul><li>Supabase Realtime</li><li>Firebase</li><li>WebSockets</li></ul></div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="k">Explorar 3 · Para estar en el bolsillo</div>
+  <h2 class="h2s">Tecnologías móviles: empiecen por lo más barato</h2>
+  <div class="xp">
+    <div class="xc"><h3>1 · App web instalable (PWA)</h3><p>La misma app web se instala en el celular desde el navegador, con ícono propio. <b>Sin tiendas ni permisos.</b></p><p class="fv"><b>En el Fruver:</b> el vendedor la abre en el celular y la agrega a la pantalla de inicio. Listo.</p><ul><li>PWA</li><li>diseño responsive</li></ul></div>
+    <div class="xc"><h3>2 · App multiplataforma</h3><p>Un solo código para Android y iPhone, cuando necesitan cámara, GPS o notificaciones del teléfono.</p><p class="fv"><b>En el Fruver:</b> escanear la etiqueta del lote con la cámara del celular.</p><ul><li>React Native + Expo</li><li>Flutter</li><li>FlutterFlow</li></ul></div>
+    <div class="xc"><h3>3 · Publicar en tiendas</h3><p>Google Play cobra <b>25 dólares una vez</b>. Apple cobra <b>99 dólares al año</b> y revisa cada versión.</p><p class="fv"><b>En el Fruver:</b> solo vale la pena cuando los clientes, no el equipo, usen la app.</p><ul><li>Google Play</li><li>App Store</li><li>TestFlight</li></ul></div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="k">Explorar 4 · Ciberseguridad básica</div>
+  <h2 class="h2s">Ocho cosas antes de poner un producto en manos de clientes</h2>
+  <div class="sec">
+    <div><i>1</i><b>Las llaves no van en el código ni en el chat</b><span>Van en Secretos o variables de entorno. La llave pública de Supabase puede ir en la app; la service_role, nunca.</span></div>
+    <div><i>2</i><b>Reglas por fila (RLS) en la base de datos</b><span>En esta demo cualquiera puede leer y escribir lotes. En producción, solo quien tenga sesión.</span></div>
+    <div><i>3</i><b>Login cuando haya datos de personas</b><span>Usen la autenticación de Supabase o Google. Nunca guarden contraseñas ustedes mismos.</span></div>
+    <div><i>4</i><b>Validen todo lo que entra</b><span>Cantidad mayor que cero, fechas reales, textos cortos. Nunca confíen solo en lo que manda el navegador.</span></div>
+    <div><i>5</i><b>HTTPS siempre</b><span>Lovable, Vercel y Netlify lo dan gratis. Si el candado no aparece, no publiquen.</span></div>
+    <div><i>6</i><b>Actualicen dependencias</b><span>Activen Dependabot en GitHub: les avisa cuando una librería tiene una falla conocida.</span></div>
+    <div><i>7</i><b>Sepan cómo recuperar los datos</b><span>Exporten la tabla cada semana o activen copias de seguridad. Un borrado sin copia es para siempre.</span></div>
+    <div><i>8</i><b>Datos personales con autorización</b><span>En Colombia aplica la Ley 1581 de 2012 de habeas data: pidan permiso y digan para qué usan los datos.</span></div>
+  </div>
+  <p class="hint">Antes de publicar, pídanle a la IA una revisión de seguridad del proyecto. Lovable trae un escáner: úsenlo.</p>
 </section>
 
 <section class="s ink">
   <div class="k">Lo que hicimos hoy</div>
-  <h2>Del problema a una app que avisa sola</h2>
-  <ul class="list" id="steps"></ul>
+  <h2 class="h2s">El proceso que se llevan para la hackathon</h2>
+  <ul class="list many" id="steps"></ul>
 </section>
 
 </main>
@@ -532,14 +649,14 @@ const TOOLS=[
  {t:'Automatizar',d:'Que una cosa dispare otra sin que nadie la haga a mano.',x:['n8n','Make','Zapier']},
  {t:'Captar y vender',d:'Formularios, catálogos, mensajes y piezas gráficas.',x:['WhatsApp Business','Tally','Canva']}
 ];
-const STEPS=['Pusimos el contexto: el Fruver, su problema y una sola meta','La IA armó la app que dice qué lote vence primero','Guardamos los lotes en Supabase, no en una hoja suelta','Automatizamos el aviso: el correo llega solo cada mañana','Dejamos por fuera todo lo demás: lo que no se ve en la demo, no existe'];
+const STEPS=[['Problema','Lo que le cuesta plata al negocio: lotes que se vencen'],['Una sola cosa','Lo que el producto debe hacer bien, y lo que no hace'],['Contexto','Brief, sistema y encargo en markdown para la IA'],['Marca','Claude piensa la identidad, ChatGPT la dibuja'],['App','Lovable construye; ustedes ajustan una cosa a la vez'],['Datos','Supabase guarda; la app lee y escribe'],['Automatización','El correo llega solo cada mañana'],['Medir','¿Se botan menos lotes? Si no, no sirve']];
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 $('tools').innerHTML=TOOLS.map((t,i)=>`<button class="tool" data-i="${i}" type="button"><h3>${t.t}</h3><p>${t.d}</p><ul>${t.x.map(x=>`<li>${x}</li>`).join('')}</ul></button>`).join('');
 $('tools').addEventListener('click',e=>{const b=e.target.closest('.tool');if(!b)return;const was=b.classList.contains('sel');$('tools').querySelectorAll('.tool').forEach(x=>x.classList.remove('sel'));$('tools').classList.toggle('focus',!was);if(!was)b.classList.add('sel')});
-$('steps').innerHTML=STEPS.map((s,i)=>`<li><span>${i+1}</span>${s}</li>`).join('');
+$('steps').innerHTML=STEPS.map((s,i)=>`<li><span>${i+1}</span><div>${s[0]}<small>${s[1]}</small></div></li>`).join('');
 
 // Índice de conceptos
 const IDX=[['c-ctx','Contexto'],['c-md','Markdown'],['c-ds','Sistemas de diseño'],['c-mcp','MCP']];
@@ -739,7 +856,7 @@ Estilo: verde #1f7a3a, amarillo #ffb000, fondo crema #fff7e6. Pensado para el ce
 NO hagas: login, pagos, pedidos de clientes ni varias sedes.`;
 
 // ===== Ventanas simuladas (demos dentro del deck) =====
-const ICO={sb:['S','#3ecf8e'],gm:['M','#ea4335'],claude:['C','#d97757'],gpt:['G','#10a37f'],lov:['L','#e8467c'],arena:['A','#141414'],aa:['A','#3b5bdb'],n8n:['n','#ea4b71']};
+const ICO={sb:['S','#3ecf8e'],gm:['M','#ea4335'],claude:['C','#d97757'],gpt:['G','#10a37f'],lov:['L','#e8467c'],arena:['A','#141414'],aa:['A','#3b5bdb'],n8n:['n','#ea4b71'],re:['R','#141414']};
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mark=(c1='#1f7a3a',c2='#ffb000',c3='#7cc36a')=>`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" style="fill:${c1}"/><ellipse cx="50" cy="58" rx="22" ry="27" transform="rotate(-28 50 58)" style="fill:${c2}"/><ellipse cx="42" cy="50" rx="6" ry="10" transform="rotate(-28 42 50)" style="fill:#fff;opacity:.35"/><path d="M57 33 C64 18 80 16 86 19 C80 31 68 36 57 33Z" style="fill:${c3}"/><path d="M55 34 L52 26" style="stroke:${c3};stroke-width:4;stroke-linecap:round"/></svg>`;
 const logo=(k)=>{
@@ -779,6 +896,35 @@ const MACS={
   {t:'Table editor',i:'sb',u:sbUrl('/editor'),r:sbTable},
   {t:'SQL',i:'sb',u:sbUrl('/sql'),r:()=>`<pre class="code">${esc(SQLTXT)}</pre><p class="cap">Una tabla. La fecha de vencimiento se calcula sola: llegada más los días que aguanta.</p>`},
   {t:'Conexión',i:'sb',u:'fruver-lotes · código de la app',r:()=>`<div class="conn"><pre class="code">${esc(CONTXT)}</pre><ul><li>Dos datos: la URL del proyecto y la llave pública.</li><li>La app lee los lotes ordenados por vencimiento.</li><li>Cada lote nuevo queda guardado, aunque se cierre el navegador.</li><li>${MODE==='supabase'?'Esta presentación está conectada ahora mismo.':'Esta presentación usa el navegador hasta que exista config.js.'}</li></ul></div>`}]},
+ lovPasos:{f:'Pantallas simuladas a partir de Lovable. Los nombres de los botones pueden cambiar: revisarlos el día antes.',tabs:()=>[
+  {t:'1 · Crear',i:'lov',u:'lovable.dev',p:'(Pegamos el encargo "Con bases" de la diapositiva anterior y adjuntamos el contexto en markdown.)\n\nAntes de construir, muéstrame el plan.',r:()=>`<div class="lvr"><div class="ai"><small>Lovable</small><p>Este es el plan para <b>Fruver · Lotes</b>:</p><ul><li>Lista de lotes ordenada por días de frescura</li><li>Mapa de la bodega: A1 a C3 y Nevera</li><li>Formulario de lote nuevo</li><li>Botón Rematar con mensaje para WhatsApp</li><li>Por ahora, los datos quedan en el navegador</li></ul><p style="margin-top:1vmin"><span class="bm p hl">Construir</span></p></div><p class="tip"><b>Primero el plan.</b> Si no es lo que pedimos, se corrige aquí y no en el código.</p></div>`},
+  {t:'2 · Ajustar',i:'lov',u:'lovable.dev/projects/fruver-lotes',p:'Pinta en rojo los lotes que vencen hoy o mañana, en amarillo los de 2 o 3 días y en verde los demás. No cambies nada más.',r:()=>`<div class="lvr"><div class="ai"><small>Lovable</small><p>Listo. Cambié solo la lista y el mapa de la bodega. Los colores salen de los días que le quedan a cada lote.</p></div><p class="tip"><b>Una cosa por mensaje</b>, y terminen con "no cambies nada más". Si algo se daña, saben qué fue.</p><p class="tip"><b>Textos y colores pequeños:</b> se cambian a mano con la edición visual, sin escribir prompt.</p></div>`},
+  {t:'3 · Si algo se daña',i:'lov',u:'lovable.dev/projects/fruver-lotes',p:'El botón "Guardar lote" no hace nada. Este es el error que sale en la consola:\n\n(pegamos el error)',r:()=>`<div class="lvr"><div class="ai"><small>Lovable</small><p>Encontré el problema: la fecha de llegada se guardaba como texto. Lo corregí y probé guardar un lote nuevo.</p></div><p class="tip"><b>Denle el error exacto</b>, no "no funciona". Con el error, la IA arregla; sin él, adivina.</p><p class="tip"><b>Cada mensaje es una versión.</b> Si empeoró, restauren la anterior y vuelvan a pedir con más contexto.</p></div>`},
+  {t:'4 · Publicar',i:'lov',u:'lovable.dev/projects/fruver-lotes',r:()=>`<div class="two"><div class="ui"><div class="uih">Fruver · Lotes<div><span class="bm">GitHub</span><span class="bm">Supabase</span><span class="bm p hl">Publicar</span></div></div><div class="uib"><div class="fld"><span>Dirección</span><code>fruver-lotes.lovable.app</code></div><div class="fld"><span>Dominio propio</span><code>lotes.fruverdelcentro.com</code><em>Disponible en planes pagos</em></div><p><span class="bm k">Publicar</span></p></div></div><ol class="nums"><li>Publicar deja la app en un link que se comparte por WhatsApp.</li><li>Cada cambio nuevo se vuelve a publicar con Actualizar.</li><li>Conecten GitHub: el código queda en su cuenta, no solo en Lovable.</li><li>El dominio propio llega cuando el negocio lo justifique.</li></ol></div>`}
+ ]},
+ lovSb:{f:'Pantallas simuladas a partir de Lovable y Supabase. Revisar los nombres de los botones el día antes.',tabs:()=>[
+  {t:'1 · Crear el proyecto',i:'sb',u:'supabase.com/dashboard/new',r:()=>`<div class="two"><div class="ui"><div class="uih">Nuevo proyecto</div><div class="uib"><div class="fld"><span>Organización</span><code>Fruver del Centro</code></div><div class="fld"><span>Nombre del proyecto</span><code>fruver-lotes</code></div><div class="fld"><span>Contraseña de la base de datos</span><code>••••••••••••</code></div><div class="fld"><span>Región</span><code>La más cercana a los usuarios</code></div><p><span class="bm g hl">Crear proyecto</span></p></div></div><ol class="nums"><li>Cuenta gratis en supabase.com.</li><li>Guarden la contraseña: no se vuelve a mostrar.</li><li>En un par de minutos la base de datos está lista.</li><li>El plan gratis alcanza para el MVP. Ojo: pausa el proyecto si pasa una semana sin uso.</li></ol></div>`},
+  {t:'2 · Conectar desde Lovable',i:'lov',u:'lovable.dev/projects/fruver-lotes',r:()=>`<div class="two"><div class="ui"><div class="uih">Fruver · Lotes<div><span class="bm">GitHub</span><span class="bm g hl">Supabase</span><span class="bm p">Publicar</span></div></div><div class="uib"><div class="ai sb"><small>Conectar Supabase</small><ol class="nums"><li>Autorizar la organización Fruver del Centro</li><li>Elegir el proyecto fruver-lotes</li><li>Conectar</li></ol></div><p><span class="ok">● Conectado a fruver-lotes</span></p></div></div><div class="lvr"><p class="tip"><b>Una sola vez por proyecto.</b> Desde aquí Lovable puede crear tablas, funciones y guardar secretos en Supabase.</p><p class="tip"><b>Lovable también trae su propio backend</b>, hecho sobre Supabase. Conectamos nuestro proyecto para que los datos sean del Fruver y no de la herramienta.</p></div></div>`},
+  {t:'3 · Pedir la tabla',i:'lov',u:'lovable.dev/projects/fruver-lotes',p:'Guarda los lotes en Supabase en vez del navegador. Tabla lotes con código, producto, cantidad, estante, fecha de llegada, días que aguanta y estado. El vencimiento se calcula solo.',r:()=>`<div class="lvr"><div class="ai"><small>Lovable</small><p>Propongo este cambio en la base de datos:</p><pre class="code sm">create table lotes (
+  codigo     text unique,
+  producto   text,
+  cantidad   int,
+  estante    text,
+  llegada    date,
+  vida_dias  int,
+  vence      date generated always as
+             (llegada + vida_dias) stored,
+  estado     text default 'en bodega'
+);</pre><p style="margin-top:1vmin"><span class="bm p hl">Aplicar cambios</span></p></div><p class="tip"><b>Lean el SQL antes de aprobar.</b> Es el único cambio que no se deshace restaurando una versión.</p></div>`},
+  {t:'4 · Comprobar',i:'sb',u:sbUrl('/editor'),r:()=>sbTable()+'<p class="cap">Registren un lote en la app y aparece aquí. Esa es la prueba de que quedó conectada.</p>'}
+ ]},
+ autoPasos:{f:'Pantallas simuladas a partir de Resend, Lovable y Supabase. Revisar los nombres de los botones el día antes.',tabs:()=>[
+  {t:'1 · Resend',i:'re',u:'resend.com/api-keys',r:()=>`<div class="two"><div class="ui"><div class="uih">Crear API key</div><div class="uib"><div class="fld"><span>Nombre</span><code>fruver-alertas</code></div><div class="fld"><span>Permiso</span><code>Solo enviar correos</code></div><div class="fld"><span>Llave</span><code>re_••••••••••••••••</code><em>Cópienla ya: no se vuelve a mostrar</em></div><p><span class="bm k hl">Crear</span></p></div></div><ol class="nums"><li>Cuenta gratis en resend.com: es quien manda los correos.</li><li>Una API key con permiso de solo enviar.</li><li>Para probar, se envía desde onboarding@resend.dev a su propio correo.</li><li>Para escribirle a clientes, verifiquen su dominio.</li></ol></div>`},
+  {t:'2 · La función',i:'lov',u:'lovable.dev/projects/fruver-lotes',p:'Crea una edge function de Supabase llamada alerta-lotes. Que busque los lotes en bodega que vencen hoy o mañana, le mande un correo al dueño con Resend y marque esos lotes como avisados. Usa los secretos RESEND_API_KEY y ALERTA_EMAIL.',r:()=>`<div class="lvr"><div class="ai"><small>Lovable</small><p>Creé <b>supabase/functions/alerta-lotes</b>. Necesito dos secretos para que funcione:</p><div class="uib" style="padding:1vmin 0 0"><div class="fld"><span>RESEND_API_KEY</span><code>re_••••••••••••</code></div><div class="fld"><span>ALERTA_EMAIL</span><code>dueno@fruverdelcentro.com</code></div><p><span class="bm p hl">Guardar secretos</span></p></div></div><p class="tip"><b>Las llaves nunca van en el código ni en el chat.</b> Van en Secretos, y quedan guardadas en Supabase.</p></div>`},
+  {t:'3 · Revisarla',i:'sb',u:sbUrl('/functions'),r:()=>`<div class="two"><div class="ui"><div class="uih">Edge Functions<div><span class="bm g hl">Probar</span></div></div><div class="uib"><div class="lfn"><b>alerta-lotes</b><span class="ok">Desplegada</span><span>hace 2 min</span></div><div class="lfn"><b>Secretos</b><span>RESEND_API_KEY · ALERTA_EMAIL</span><span>ocultos</span></div><pre class="code sm">POST /functions/v1/alerta-lotes
+→ 200 { "avisados": 3 }</pre></div></div><ol class="nums"><li>En Supabase: Edge Functions, alerta-lotes.</li><li>Probar la ejecuta una vez y muestra la respuesta.</li><li>Si falla, los logs de la función dicen por qué.</li><li>Revisen el correo: debe llegar con los lotes urgentes.</li></ol></div>`},
+  {t:'4 · Programarla',i:'sb',u:sbUrl('/integrations/cron'),r:()=>`<div class="two"><div class="ui"><div class="uih">Nuevo cron job</div><div class="uib"><div class="fld"><span>Nombre</span><code>alerta-diaria</code></div><div class="fld"><span>Programación</span><code>0 11 * * *</code><em>Todos los días, 6:00 a. m. en Colombia. El servidor usa hora UTC.</em></div><div class="fld"><span>Tipo</span><code>Supabase Edge Function · POST</code></div><div class="fld"><span>Función</span><code>alerta-lotes</code></div><p><span class="bm g hl">Crear cron job</span></p></div></div><ol class="nums"><li>En Supabase: Integraciones, Cron. Se activa una vez.</li><li>Cron es un reloj: dice cuándo correr la función.</li><li>crontab.guru traduce la programación a palabras.</li><li>Desde mañana, el dueño recibe el correo sin que nadie haga nada.</li></ol></div>`}
+ ]},
  auto:{f:'La función alerta-lotes corre en Supabase y manda el correo con Resend.',tabs:()=>[
   {t:'El flujo',i:'sb',u:sbUrl('/functions/alerta-lotes'),r:flowHtml},
   {t:'El correo',i:'gm',u:'mail.google.com',r:mailHtml},
