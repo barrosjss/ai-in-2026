@@ -18,19 +18,19 @@ Después, en ChatGPT, pega el prompt en inglés que escribió Claude en el paso 
 
 | Archivo | Qué pedir |
 |---|---|
-| `logo-principal.png` | La versión principal del logo, fondo plano, formato cuadrado. |
-| `logo-horizontal.png` | La versión horizontal, formato 16:9. |
-| `logo-icono.png` | Solo el símbolo, para foto de perfil de redes, cuadrado. |
-| `logo-una-tinta.png` | La versión a una sola tinta negra sobre blanco. |
+| `logo-principal.svg` ✅ | La versión principal del logo, fondo plano, formato cuadrado. |
+| `logo-horizontal.svg` ✅ (derivado del SVG) | La versión horizontal, formato 16:9. |
+| `logo-icono.svg` ✅ (derivado del SVG) | Solo el símbolo, para foto de perfil de redes, cuadrado. |
+| `logo-una-tinta.svg` ✅ (derivado del SVG) | La versión a una sola tinta negra sobre blanco. |
 
 Luego, en el mismo chat, con el logo elegido:
 
 | Archivo | Prompt |
 |---|---|
-| `post-instagram.png` | Post cuadrado de Instagram para Fruver del Centro con la oferta "Mango de azúcar, hoy a $2.500". Usa exactamente el logo, los colores y las tipografías del sistema. |
-| `bolsa.png` | Foto de producto de una bolsa de papel kraft con el logo de Fruver del Centro impreso, sobre un mostrador de madera. Formato 4:3. |
-| `letrero.png` | Fachada de un local pequeño de frutas en el Centro de Barranquilla con el letrero de Fruver del Centro, colores del sistema, luz de mañana. Formato 4:3. |
-| `delantal.png` | Foto de un delantal de trabajo con el logo de Fruver del Centro bordado, colgado en un gancho, fondo neutro. Formato 4:3. |
+| `post-instagram.jpg` ✅ | Post cuadrado de Instagram para Fruver del Centro con la oferta "Mango de azúcar, hoy a $2.500". Usa exactamente el logo, los colores y las tipografías del sistema. |
+| `bolsa.jpg` ✅ | Foto de producto de una bolsa de papel kraft con el logo de Fruver del Centro impreso, sobre un mostrador de madera. Formato 4:3. |
+| `letrero.jpg` ✅ | Fachada de un local pequeño de frutas en el Centro de Barranquilla con el letrero de Fruver del Centro, colores del sistema, luz de mañana. Formato 4:3. |
+| `delantal.jpg` ✅ | Foto de un delantal de trabajo con el logo de Fruver del Centro bordado, colgado en un gancho, fondo neutro. Formato 4:3. |
 
 ## El caso · La bodega
 Estas son fotos realistas. Pídelas en un chat aparte.
