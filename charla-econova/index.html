@@ -314,8 +314,12 @@ p.l b{color:var(--ink);font-weight:700}
 .ai ul{margin:.4vmin 0 0;padding-left:1.2em}.ai p{margin:0}
 .sh2{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:2.4vmin;align-items:start}
 .mb:not(.full) .sh2{grid-template-columns:minmax(0,1fr)}
-.mb:not(.full) .shot .pic>img{max-height:30vmin}
-.shot .pic>img{height:auto;max-height:54vmin;object-fit:contain;object-position:left top;border:1px solid var(--line);border-radius:1vmin;background:#151515}
+.mb:not(.full) .shot .pic>img{max-height:48vmin}
+.mb.wn{grid-template-rows:auto minmax(0,1fr)}
+.mb.wn>.res{grid-column:2;grid-row:1/span 2}
+.mb.wn>.pqn{grid-column:1;grid-row:2;align-self:start;transition:opacity .35s}
+.pqn.wait{opacity:0}
+.shot .pic>img{height:auto;max-height:47vmin;object-fit:contain;object-position:left top;border:1px solid var(--line);border-radius:1vmin;background:#151515}
 @media(max-width:760px){.sh2{grid-template-columns:minmax(0,1fr)}}
 .tip{border-left:.6vmin solid var(--or);padding:.4vmin 0 .4vmin 1.6vmin;color:var(--mute);margin:0}
 .tip b{color:var(--ink)}
@@ -912,16 +916,16 @@ const MACS={
  lovPasos:{f:'Capturas reales de Lovable, tomadas el 9 de diciembre de 2026. El paso 4 es simulado.',tabs:()=>[
   {t:'1 · Crear',i:'lov',u:'lovable.dev/projects/frescura-al-dia',p:'(Pegamos el encargo "Con bases" de la diapositiva anterior.)',r:()=>SH('lov-1-app-creada.jpg','Lovable con la app recién creada',`<p class="tip"><b>Un solo mensaje, tres pantallas.</b> Con el encargo claro, Lovable armó la lista, el mapa y el formulario de una vez.</p><p class="tip"><b>Chat a la izquierda, app a la derecha.</b> Todo lo que se pide se ve al instante en la vista previa.</p><p class="tip"><b>¿Quieren revisar antes?</b> Terminen el prompt con "muéstrame el plan antes de construir".</p>`)},
   {t:'2 · Probar',i:'lov',u:'lovable.dev/projects/frescura-al-dia',r:()=>SH('lov-2-nuevo-lote.jpg','Formulario de lote nuevo en la app',`<ol class="nums"><li>Nuevo lote: producto, cantidad, estante y fecha de llegada.</li><li>La app calcula sola cuántos días le quedan.</li><li>La fecha viene con el día de hoy: solo se cambia si llegó otro día.</li><li>Prueben con datos de mentira antes de mostrársela al dueño.</li></ol>`)},
-  {t:'3 · Ajustar',i:'lov',u:'lovable.dev/projects/frescura-al-dia',p:'Pinta en rojo los lotes que vencen hoy o mañana, en amarillo los de 2 o 3 días y en verde los demás. No cambies nada más.',r:()=>SH('lov-4-lista.jpg','Lista de lotes con colores por frescura',`<p class="tip"><b>Una cosa por mensaje</b>, y terminen con "no cambies nada más". Si algo se daña, saben qué fue.</p><p class="tip"><b>Textos y colores pequeños:</b> se cambian a mano con la edición visual, sin escribir prompt.</p>`)},
-  {t:'4 · Si algo se daña',i:'lov',u:'lovable.dev/projects/fruver-lotes',p:'El botón "Guardar lote" no hace nada. Este es el error que sale en la consola:\n\n(pegamos el error)',r:()=>`<div class="lvr"><div class="ai"><small>Lovable</small><p>Encontré el problema: la fecha de llegada se guardaba como texto. Lo corregí y probé guardar un lote nuevo.</p></div><p class="tip"><b>Denle el error exacto</b>, no "no funciona". Con el error, la IA arregla; sin él, adivina.</p><p class="tip"><b>Cada mensaje es una versión.</b> Si empeoró, restauren la anterior y vuelvan a pedir con más contexto.</p></div>`},
-  {t:'5 · Publicar',i:'lov',u:'lovable.dev · Publicar',r:()=>SH('lov-11-publicar.jpg','Panel para publicar en Lovable',`<ol class="nums"><li>Botón Publicar, arriba a la derecha.</li><li>Lovable revisa la seguridad antes de salir.</li><li>La dirección sale del nombre del proyecto y se puede cambiar.</li><li>Cada cambio nuevo se vuelve a publicar con el mismo botón.</li></ol>`)},
-  {t:'6 · En línea',i:'lov',u:'frescura-first-fruit.lovable.app',r:()=>SH('lov-12-publicado.jpg','App publicada en Lovable',`<ol class="nums"><li>Listo: un link que se comparte por WhatsApp.</li><li>Ábranlo ya: frescura-first-fruit.lovable.app</li><li>El dominio propio llega cuando el negocio lo justifique.</li><li>Conecten GitHub para que el código quede en su cuenta.</li></ol>`)}
+  {t:'3 · Ajustar',i:'lov',u:'lovable.dev/projects/frescura-al-dia',p:'Pinta en rojo los lotes que vencen hoy o mañana, en amarillo los de 2 o 3 días y en verde los demás. No cambies nada más.',r:()=>SH('lov-4-lista.jpg','Lista de lotes con colores por frescura',`<p class="tip"><b>Ejemplo de ajuste.</b> Aquí los colores salieron a la primera porque ya venían en el encargo. Si no, se piden así.</p><p class="tip"><b>Una cosa por mensaje</b>, y terminen con "no cambies nada más". Si algo se daña, saben qué fue.</p><p class="tip"><b>Textos y colores pequeños:</b> se cambian a mano con la edición visual, sin escribir prompt.</p>`)},
+  {t:'4 · Si algo se daña',i:'lov',u:'lovable.dev/projects/frescura-al-dia',p:'El botón "Guardar lote" no hace nada. Este es el error que sale en la consola:\n\n(pegamos el error)',r:()=>`<div class="lvr"><div class="ai"><small>Lovable</small><p>Encontré el problema: la fecha de llegada se guardaba como texto. Lo corregí y probé guardar un lote nuevo.</p></div><p class="tip"><b>Denle el error exacto</b>, no "no funciona". Con el error, la IA arregla; sin él, adivina.</p><p class="tip"><b>Cada mensaje es una versión.</b> Si empeoró, restauren la anterior y vuelvan a pedir con más contexto.</p></div>`},
+  {t:'5 · Publicar',i:'lov',u:'lovable.dev · Publicar',r:()=>SH('lov-11-publicar-z.jpg','Panel para publicar en Lovable',`<ol class="nums"><li>Botón Publicar, arriba a la derecha.</li><li>Lovable revisa la seguridad antes de salir.</li><li>La dirección sale del nombre del proyecto y se puede cambiar.</li><li>Cada cambio nuevo se vuelve a publicar con el mismo botón.</li></ol>`)},
+  {t:'6 · En línea',i:'lov',u:'frescura-first-fruit.lovable.app',r:()=>SH('lov-12-publicado-z.jpg','App publicada en Lovable',`<ol class="nums"><li>Listo: un link que se comparte por WhatsApp.</li><li>Ábranlo ya: frescura-first-fruit.lovable.app</li><li>El dominio propio llega cuando el negocio lo justifique.</li><li>Conecten GitHub para que el código quede en su cuenta.</li></ol>`)}
  ]},
  lovSb:{f:'Capturas reales de Lovable y Supabase, tomadas el 9 de diciembre de 2026.',tabs:()=>[
   {t:'1 · Proyecto',i:'sb',u:'supabase.com/dashboard/new',r:()=>SH('sb-1-nuevo-proyecto.jpg','Formulario de proyecto nuevo en Supabase',`<ol class="nums"><li>Cuenta gratis en supabase.com.</li><li>Nombre del proyecto y una contraseña. Supabase la genera: guárdenla, no se vuelve a mostrar.</li><li>Región: la más cercana a los usuarios.</li><li>El plan gratis alcanza para el MVP. Ojo: pausa el proyecto si pasa una semana sin uso.</li></ol>`)},
   {t:'2 · Listo',i:'sb',u:sbUrl(''),r:()=>SH('sb-2-proyecto-listo.jpg','Proyecto fruver-lotes listo en Supabase',`<ol class="nums"><li>En un par de minutos el proyecto queda listo.</li><li>La URL del proyecto y la llave pública son lo que necesita la app.</li><li>Desde aquí: tablas, SQL, funciones y usuarios.</li></ol>`)},
-  {t:'3 · Conectar',i:'lov',u:'lovable.dev · Conectores',r:()=>SH('lov-7-conector-supabase.jpg','Conector de Supabase en Lovable',`<p class="tip"><b>En Lovable:</b> Conectores, buscar Supabase, Connect Supabase.</p><p class="tip"><b>Una sola vez por espacio de trabajo.</b> Desde aquí Lovable puede crear tablas, funciones y guardar secretos en Supabase.</p>`)},
-  {t:'4 · Autorizar',i:'sb',u:'supabase.com/dashboard/authorize',r:()=>SH('sb-3-autorizar.jpg','Supabase pide autorizar a Lovable',`<p class="tip"><b>Lean los permisos.</b> Lovable pide leer y escribir en toda la organización, también en proyectos futuros.</p><p class="tip"><b>Por eso:</b> una organización solo para el MVP, y revoquen el acceso cuando ya no lo usen.</p>`)},
+  {t:'3 · Conectar',i:'lov',u:'lovable.dev · Conectores',r:()=>SH('lov-7-conector-supabase-z.jpg','Conector de Supabase en Lovable',`<p class="tip"><b>En Lovable:</b> Conectores, buscar Supabase, Connect Supabase.</p><p class="tip"><b>Una sola vez por espacio de trabajo.</b> Desde aquí Lovable puede crear tablas, funciones y guardar secretos en Supabase.</p>`)},
+  {t:'4 · Autorizar',i:'sb',u:'supabase.com/dashboard/authorize',r:()=>SH('sb-3-autorizar-z.jpg','Supabase pide autorizar a Lovable',`<p class="tip"><b>Lean los permisos.</b> Lovable pide leer y escribir en toda la organización, también en proyectos futuros.</p><p class="tip"><b>Por eso:</b> una organización solo para el MVP, y revoquen el acceso cuando ya no lo usen.</p>`)},
   {t:'5 · Ojo',i:'lov',u:'lovable.dev/projects/frescura-al-dia',p:'Conecta Supabase para guardar los lotes y poder consultarlos desde otros dispositivos.',r:()=>SH('lov-10-cloud-database.jpg','Lovable activó su propia base de datos',`<p class="tip"><b>Nos pasó en la preparación:</b> le pedimos "conecta Supabase" y Lovable activó su propia base, Lovable Cloud, en vez de nuestro proyecto.</p><p class="tip"><b>Un proyecto en Lovable Cloud ya no se conecta a un Supabase propio.</b> Conecten el suyo antes de pedir datos.</p><p class="tip"><b>Lean lo que la IA dice que va a hacer</b> antes de dejarla seguir.</p>`)},
   {t:'6 · Tabla',i:'sb',u:sbUrl('/sql'),r:()=>SH('sb-4-sql-editor.jpg','SQL Editor de Supabase con la tabla lotes',`<p class="tip"><b>SQL Editor:</b> pegamos schema.sql y Run. Crea la tabla, los permisos y 9 lotes de ejemplo.</p><p class="tip"><b>Lean el SQL antes de aprobar.</b> Supabase avisa cuando hay algo que borra datos: es el único cambio que no se deshace con un clic.</p><p class="tip"><b>Con Lovable conectado</b>, se le pide en el chat y él escribe este mismo SQL.</p>`)},
   {t:'7 · Comprobar',i:'sb',u:sbUrl('/editor'),r:()=>SH('sb-5-tabla-lotes.jpg','Tabla lotes con 9 lotes en Supabase',`<ol class="nums"><li>Table Editor: la tabla lotes con sus 9 lotes.</li><li>El vencimiento se calcula solo: llegada más los días que aguanta.</li><li>Registren un lote en la app y aparece aquí. Esa es la prueba de que quedó conectada.</li></ol>`)}
@@ -946,7 +950,7 @@ function macInit(m){
  m.querySelector('.tbs').addEventListener('click',e=>{const b=e.target.closest('.tb');if(b)setTab(m,+b.dataset.i)});
  m.addEventListener('click',async e=>{const b=e.target.closest('.cp');if(!b)return;const tb=m._tabs[m._i];try{await navigator.clipboard.writeText(tb.p);b.textContent='Copiado'}catch(er){b.textContent='No se pudo'}setTimeout(()=>b.textContent='Copiar',1600)});
 }
-function finish(m){if(!m._tm)return;clearInterval(m._tm);m._tm=null;const q=m.querySelector('.pq');if(q){q.classList.remove('typing');q.querySelector('.tx').textContent=m._tabs[m._i].p;q.scrollTop=0}const r=m.querySelector('.res');if(r)r.classList.remove('wait')}
+function finish(m){if(!m._tm)return;clearInterval(m._tm);m._tm=null;const q=m.querySelector('.pq');if(q){q.classList.remove('typing');q.querySelector('.tx').textContent=m._tabs[m._i].p;q.scrollTop=0}m.querySelectorAll('.res,.pqn').forEach(r=>r.classList.remove('wait'))}
 function setTab(m,n){
  if(m._tm){clearInterval(m._tm);m._tm=null}
  const tabs=m._tabs=MACS[m.dataset.mac].tabs();
@@ -958,10 +962,11 @@ function setTab(m,n){
  mb.classList.toggle('full',!tb.p);
  mb.innerHTML=(tb.p?`<div class="pq"><small>Tú</small><button class="btn cp" type="button">Copiar</button><span class="tx"></span></div>`:'')+`<div class="res">${tb.r()}</div>`;
  mb.scrollTop=0;
+ const nt=tb.p&&mb.querySelector('.res .sh2>.lvr');mb.classList.toggle('wn',!!nt);if(nt){nt.classList.add('pqn');mb.insertBefore(nt,mb.querySelector('.res'))}
  if(!tb.p)return;
  const q=mb.querySelector('.pq'),tx=q.querySelector('.tx'),r=mb.querySelector('.res');
  if(RM){tx.textContent=tb.p;return}
- r.classList.add('wait');q.classList.add('typing');
+ r.classList.add('wait');if(nt)nt.classList.add('wait');q.classList.add('typing');
  let p=0;const step=Math.max(2,Math.ceil(tb.p.length/80));
  m._tm=setInterval(()=>{p+=step;tx.textContent=tb.p.slice(0,p);q.scrollTop=q.scrollHeight;if(p>=tb.p.length)finish(m)},18);
 }
