@@ -37,9 +37,9 @@ Estas son fotos realistas. Pídelas en un chat aparte.
 
 | Archivo | Prompt |
 |---|---|
-| `bodega-antes.png` | Foto realista, como tomada con celular, de la bodega de un fruver pequeño en el Centro de Barranquilla, Colombia. Canastillas plásticas de colores apiladas sin orden, mangos, aguacates, papayas y bananos mezclados, algunas frutas pasadas de maduras atrás, cajas de cartón en el piso, luz de bombillo, pared con pintura gastada. Sin personas, sin texto. Formato 3:2. |
-| `bodega-despues.png` | Foto realista de la misma bodega pequeña, ahora organizada: estantes metálicos marcados con letras grandes A, B y C, cada canastilla en su puesto con una etiqueta blanca pegada al frente, lo que llegó primero adelante, piso limpio, una nevera vertical al lado. Sin personas. Formato 3:2. |
-| `etiqueta-lote.png` | Primer plano realista de una canastilla plástica con mangos de azúcar y una etiqueta blanca escrita a mano con marcador negro que dice: "L-101 · Mango · Llegó 6 dic · Vence 11 dic · A1". Formato 4:3. |
+| ✅ `bodega-antes.jpg` | Foto realista, como tomada con celular, de la bodega de un fruver pequeño en el Centro de Barranquilla, Colombia. Canastillas plásticas de colores apiladas sin orden, mangos, aguacates, papayas y bananos mezclados, algunas frutas pasadas de maduras atrás, cajas de cartón en el piso, luz de bombillo, pared con pintura gastada. Sin personas, sin texto. Formato 3:2. |
+| ✅ `bodega-despues.jpg` | Foto realista de la misma bodega pequeña, ahora organizada: estantes metálicos marcados con letras grandes A, B y C, cada canastilla en su puesto con una etiqueta blanca pegada al frente, lo que llegó primero adelante, piso limpio, una nevera vertical al lado. Sin personas. Formato 3:2. |
+| ✅ `etiqueta-lote.jpg` | Primer plano realista de una canastilla plástica con mangos de azúcar y una etiqueta blanca escrita a mano con marcador negro que dice: "L-101 · Mango · Llegó 6 dic · Vence 11 dic · A1". Formato 4:3. |
 
 ## Opcional · La app hecha en Lovable
 Si quieres mostrar que la app se generó de verdad: pega el prompt "Con bases" de la diapositiva "Hazme una app contra un encargo claro" en Lovable y guarda una captura como `app-lovable.png`.
