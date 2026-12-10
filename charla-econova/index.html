@@ -312,15 +312,17 @@ p.l b{color:var(--ink);font-weight:700}
 .ai small{display:block;font-weight:800;color:#e8467c;margin-bottom:.6vmin}
 .ai.sb small{color:#3ecf8e}
 .ai ul{margin:.4vmin 0 0;padding-left:1.2em}.ai p{margin:0}
-.sh2{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:2.4vmin;align-items:start}
-.mb:not(.full) .sh2{grid-template-columns:minmax(0,1fr)}
+.sh2{display:flex;gap:3vmin;align-items:flex-start}
+.sh2>.shot{flex:0 1 auto;min-width:0}
+.sh2>.lvr{flex:1 1 0;min-width:26%}
+.mb:not(.full) .sh2{flex-direction:column}
 .mb:not(.full) .shot .pic>img{max-height:48vmin}
 .mb.wn{grid-template-rows:auto minmax(0,1fr)}
 .mb.wn>.res{grid-column:2;grid-row:1/span 2}
 .mb.wn>.pqn{grid-column:1;grid-row:2;align-self:start;transition:opacity .35s}
 .pqn.wait{opacity:0}
-.shot .pic>img{height:auto;max-height:47vmin;object-fit:contain;object-position:left top;border:1px solid var(--line);border-radius:1vmin;background:#151515}
-@media(max-width:760px){.sh2{grid-template-columns:minmax(0,1fr)}}
+.shot .pic>img{width:auto;max-width:100%;height:auto;max-height:47vmin;border:1px solid var(--line);border-radius:1vmin}
+@media(max-width:760px){.sh2{flex-direction:column}}
 .tip{border-left:.6vmin solid var(--or);padding:.4vmin 0 .4vmin 1.6vmin;color:var(--mute);margin:0}
 .tip b{color:var(--ink)}
 .ui{border:1px solid var(--line);border-radius:1.4vmin;overflow:hidden;background:light-dark(#fafafa,#171717)}
