@@ -548,8 +548,8 @@ p.l b{color:var(--ink);font-weight:700}
 
 <section class="s mac-s">
   <div class="k">Funcionando</div>
-  <h2 class="h2s">La app de lotes del Fruver, en vivo</h2>
-  <div class="mac static"><div class="mt"><div class="dots"><i></i><i></i><i></i></div><div class="tbs"><span class="tb on"><b style="background:#1f7a3a">F</b>Fruver · Lotes</span></div></div><div class="ub"><span id="lotesUrl">fruver-lotes · vista previa</span></div><div class="mb" id="lotes"></div><div class="mf">Prueben: toquen "Rematar" en el lote que vence primero o registren un lote nuevo.</div></div>
+  <h2 class="h2s">La app que generó Lovable</h2>
+  <div class="mac" data-mac="appReal" data-frag></div>
 </section>
 
 <section class="s mac-s">
@@ -756,15 +756,15 @@ function drawApp(){
 }
 async function cargar(){try{LOTES=await DB.list()}catch(e){APPERR='Error con Supabase: '+e.message}drawApp();const m=S[cur]&&S[cur].querySelector('.mac[data-mac]');if(m&&(m.dataset.mac==='sb'||m.dataset.mac==='auto'))setTab(m,m._i)}
 async function accion(fn){try{await fn();APPERR=''}catch(e){APPERR='No se pudo guardar: '+e.message}await cargar()}
-$('lotes').addEventListener('click',async e=>{
+$('lotes')?.addEventListener('click',async e=>{
  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
  if(a==='rematar'){const l=LOTES.find(x=>String(x.id)===b.dataset.id);if(!l)return;MSG={producto:l.producto,texto:remate(l)};await accion(()=>DB.estado(l.id,'rematado'))}
  else if(a==='salio'){const l=LOTES.find(x=>String(x.id)===b.dataset.id);if(l)await accion(()=>DB.estado(l.id,'vendido'))}
  else if(a==='cerrar'){MSG=null;drawApp()}
  else if(a==='copiar'){try{await navigator.clipboard.writeText(MSG.texto);b.textContent='Copiado'}catch(er){b.textContent='No se pudo'}}
 });
-$('lotes').addEventListener('change',e=>{if(e.target.name==='p')$('vidaH').textContent=vidaTxt(e.target.value)});
-$('lotes').addEventListener('submit',async e=>{
+$('lotes')?.addEventListener('change',e=>{if(e.target.name==='p')$('vidaH').textContent=vidaTxt(e.target.value)});
+$('lotes')?.addEventListener('submit',async e=>{
  e.preventDefault();const f=new FormData(e.target),p=f.get('p'),n=LOTES.reduce((m,l)=>Math.max(m,+String(l.codigo).replace(/\D/g,'')||0),100)+1;
  await accion(()=>DB.add({codigo:'L-'+n,producto:p,cantidad:+f.get('c'),unidad:PROD[p][1],llegada:ymd(hoy0()),vida_dias:PROD[p][0],ubicacion:f.get('u')}));
 });
@@ -902,6 +902,13 @@ const MACS={
   {t:'Table editor',i:'sb',u:sbUrl('/editor'),r:sbTable},
   {t:'SQL',i:'sb',u:sbUrl('/sql'),r:()=>`<pre class="code">${esc(SQLTXT)}</pre><p class="cap">Una tabla. La fecha de vencimiento se calcula sola: llegada más los días que aguanta.</p>`},
   {t:'Conexión',i:'sb',u:'fruver-lotes · código de la app',r:()=>`<div class="conn"><pre class="code">${esc(CONTXT)}</pre><ul><li>Dos datos: la URL del proyecto y la llave pública.</li><li>La app lee los lotes ordenados por vencimiento.</li><li>Cada lote nuevo queda guardado, aunque se cierre el navegador.</li><li>${MODE==='supabase'?'Esta presentación está conectada ahora mismo.':'Esta presentación usa el navegador hasta que exista config.js.'}</li></ul></div>`}]},
+ appReal:{f:'La app que generó Lovable. Capturas reales del 9 de diciembre de 2026.',tabs:()=>[
+  {t:'Resumen',i:'lov',u:'Vista previa en Lovable · Frescura al Día',r:()=>SH('app-1-resumen.jpg','Inicio de la app con el resumen de lotes',`<ol class="nums"><li>Lo primero que ve el dueño: cuántos lotes tienen que salir hoy o mañana.</li><li>Rojo: sale hoy o mañana. Amarillo: 2 o 3 días. Verde: todavía fresco.</li><li>Hecho con un solo prompt.</li></ol>`)},
+  {t:'Lista',i:'lov',u:'Vista previa en Lovable · Frescura al Día',r:()=>SH('app-2-lista.jpg','Lista de lotes ordenada por frescura',`<ol class="nums"><li>Todos los lotes, primero los que menos aguantan.</li><li>Filtros por urgencia.</li><li>Rematar arma el mensaje; Salió lo saca de la bodega.</li></ol>`)},
+  {t:'Nuevo lote',i:'lov',u:'Vista previa en Lovable · Frescura al Día',r:()=>SH('app-3-nuevo-lote.jpg','Formulario de lote nuevo',`<ol class="nums"><li>Producto, cantidad, estante y fecha de llegada.</li><li>La app calcula cuántos días le quedan.</li><li>Tarda menos de lo que se demora en descargar la caja.</li></ol>`)},
+  {t:'Rematar',i:'lov',u:'Vista previa en Lovable · Frescura al Día',r:()=>SH('app-4-rematar.jpg','Mensaje de remate para WhatsApp',`<ol class="nums"><li>Un toque y sale el mensaje de oferta, con el tono del barrio.</li><li>Copiar o abrir WhatsApp directo.</li><li>La fruta se vende antes de que se dañe.</li></ol>`)},
+  {t:'Mapa',i:'lov',u:'Vista previa en Lovable · Frescura al Día',r:()=>SH('app-5-mapa.jpg','Mapa de la bodega por colores',`<ol class="nums"><li>Cada estante con el color del lote que vence primero.</li><li>Tocar un estante muestra qué hay ahí.</li><li>El que llega en la mañana sabe qué sacar primero.</li></ol>`)}
+ ]},
  lovPasos:{f:'Capturas reales de Lovable, tomadas el 9 de diciembre de 2026. Los pasos 4 y 5 son simulados.',tabs:()=>[
   {t:'1 · Crear',i:'lov',u:'lovable.dev/projects/frescura-al-dia',p:'(Pegamos el encargo "Con bases" de la diapositiva anterior.)',r:()=>SH('lov-1-app-creada.jpg','Lovable con la app recién creada',`<p class="tip"><b>Un solo mensaje, tres pantallas.</b> Con el encargo claro, Lovable armó la lista, el mapa y el formulario de una vez.</p><p class="tip"><b>Chat a la izquierda, app a la derecha.</b> Todo lo que se pide se ve al instante en la vista previa.</p><p class="tip"><b>¿Quieren revisar antes?</b> Terminen el prompt con "muéstrame el plan antes de construir".</p>`)},
   {t:'2 · Probar',i:'lov',u:'lovable.dev/projects/frescura-al-dia',r:()=>SH('lov-2-nuevo-lote.jpg','Formulario de lote nuevo en la app',`<ol class="nums"><li>Nuevo lote: producto, cantidad, estante y fecha de llegada.</li><li>La app calcula sola cuántos días le quedan.</li><li>La fecha viene con el día de hoy: solo se cambia si llegó otro día.</li><li>Prueben con datos de mentira antes de mostrársela al dueño.</li></ol>`)},
